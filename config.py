@@ -620,6 +620,8 @@ class MtMediaSettings(BaseSettings):
     session_path: str = Field(default="/var/lib/bigcloud/mtproto-bot.session", alias="MT_SESSION_PATH")
     chunk_size: int = Field(default=1024 * 1024, alias="MT_CHUNK_BYTES")
     max_bytes: int = Field(default=2 * 1024**3, alias="MT_MAX_BYTES")
+    # D1 Worker bilan umumiy kalit (Worker'dagi LINK_SECRET). Bo'sh = /bridge yopiq.
+    bridge_secret: str = Field(default="", alias="BRIDGE_SECRET")
 
     @property
     def configured(self) -> bool:

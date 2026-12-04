@@ -43,6 +43,7 @@ from fastapi.staticfiles import StaticFiles
 
 from api.routes import (
     auth_router,
+    bridge_router,
     files_router,
     folders_router,
     shares_router,
@@ -224,6 +225,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(folders_router, prefix=prefix)
     application.include_router(shares_router, prefix=prefix)
     application.include_router(stream_router, prefix=prefix)
+    application.include_router(bridge_router, prefix=prefix)
 
     # --- Mini App (statik fayllar) -------------------------------------------
     # Ildiz marshrutidan OLDIN ulaymiz: ``_mount_web`` ``index.html`` yo'lini

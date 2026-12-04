@@ -1,0 +1,19 @@
+{
+  "name": "hugecloud-d1-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "schema:local": "wrangler d1 execute hugecloud --local --file=schema.sql",
+    "dev": "wrangler dev --local",
+    "assets": "node scripts/version-assets.js",
+    "predeploy": "node scripts/version-assets.js --check && npm test",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.134.0",
+    "vanta": "0.5.24",
+    "wrangler": "4.171.0"
+  }
+}

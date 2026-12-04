@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uz" data-theme="dark" data-design="v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Huge Cloud</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://telegram.org">
+  <link rel="preload" as="script" href="https://telegram.org/js/telegram-web-app.js">
+  <link rel="stylesheet" href="style.css?v=f9b88540">
+</head>
+<body>
+  <div id="vanta" aria-hidden="true"></div>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true" data-icon="cloud" data-icon-size="18"></div>
+      <div class="grow">
+        <div class="brand-name row">Huge Cloud <span class="pro-badge hidden" id="proBadge">PRO</span></div>
+        <div class="brand-sub">Xavfsiz bulut xotirasi</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnRefresh" type="button" aria-label="Yangilash" data-icon="refresh" data-icon-size="18"></button>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="Mavzuni almashtirish" data-icon="moon" data-icon-size="18"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="viewFiles" class="view-files">
+      <div class="search-wrap">
+        <div class="search">
+          <span aria-hidden="true" data-icon="search" data-icon-size="17"></span>
+          <input id="searchInput" type="search" placeholder="Fayl nomi bo‘yicha qidirish…" maxlength="100" autocomplete="off" spellcheck="false" aria-label="Qidiruv">
+          <button class="clear-search hidden" id="btnClearSearch" type="button" aria-label="Qidiruvni tozalash" data-icon="close" data-icon-size="15"></button>
+        </div>
+      </div>
+      <div class="tabs" id="groupTabs" role="tablist" aria-label="Fayl guruhlari"></div>
+      <div class="folder-bar" id="folderBar" aria-label="Papkalar"></div>
+      <div class="subbar">
+        <select class="select grow" id="sortSelect" aria-label="Saralash">
+          <option value="new">Eng yangilar</option>
+          <option value="old">Eng eskilar</option>
+        </select>
+        <div class="segmented" role="group" aria-label="Ko‘rinish">
+          <button type="button" id="viewGrid" aria-label="To‘r ko‘rinishi" data-icon="grid" data-icon-size="16"></button>
+          <button type="button" id="viewList" aria-label="Ro‘yxat ko‘rinishi" data-icon="rows" data-icon-size="16"></button>
+        </div>
+      </div>
+      <div class="status-line" id="status" role="status"></div>
+      <div class="scroll-area">
+        <div id="filesContainer" class="file-grid" aria-live="polite"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </section>
+
+    <section id="viewStats" class="view hidden"></section>
+
+    <section id="viewAccount" class="view hidden">
+      <div class="panel">
+        <div class="panel-title"><span data-icon="user" data-icon-size="15"></span> Hisob</div>
+        <div class="switch-row">
+          <div class="grow"><div id="accountName">—</div><div class="hint" id="accountPlan">Bepul tarif</div></div>
+          <button class="btn btn-sm btn-primary" id="btnBuy" type="button">Pro olish</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span data-icon="palette" data-icon-size="15"></span> Tashqi ko‘rinish</div>
+        <div class="switch-row">
+          <div class="grow"><div>Qorong‘i mavzu</div><div class="hint">Telegram mavzusiga moslashadi, qo‘lda ham almashtirish mumkin.</div></div>
+          <button class="switch" id="themeSwitch" type="button" role="switch" aria-checked="true" aria-label="Qorong‘i mavzu"></button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span data-icon="shield" data-icon-size="15"></span> Ilova</div>
+        <div class="sheet-list">
+          <button class="btn hidden" id="btnHomeScreen" type="button">Bosh ekranga qo‘shish</button>
+          <button class="btn" id="btnExport" type="button">JSON zaxira (chatga)</button>
+          <button class="btn hidden" id="btnBiometrics" type="button">Biometriya ruxsati</button>
+        </div>
+        <p class="hint">Fayl qo‘shish uchun uni bot chatiga yuboring.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Asosiy bo‘limlar">
+    <span class="nav-capsule" id="navCapsule" aria-hidden="true"></span>
+    <button type="button" data-view="files" class="is-active"><i data-icon="folder" data-icon-size="20"></i><span>Fayllar</span></button>
+    <button type="button" data-view="stats"><i data-icon="chart" data-icon-size="20"></i><span>Statistika</span></button>
+    <button type="button" data-view="account"><i data-icon="user" data-icon-size="20"></i><span>Hisob</span></button>
+  </nav>
+
+  <div class="fab-backdrop" id="fabBackdrop" aria-hidden="true"></div>
+  <div class="fab-dock" id="fabDock">
+    <button class="fab-action" id="fabFolder" type="button"><span class="fab-ico" aria-hidden="true" data-icon="folder" data-icon-size="15"></span><span>Yangi papka</span></button>
+    <button class="fab-action is-primary" id="fabUpload" type="button"><span class="fab-ico" aria-hidden="true" data-icon="upload" data-icon-size="15"></span><span>Yuklash</span></button>
+    <button class="fab-main" id="fabMain" type="button" aria-label="Amallar" aria-expanded="false"><span class="icon-plus" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  </div>
+
+  <div class="viewer-backdrop" id="viewerBackdrop" role="dialog" aria-modal="true" aria-label="Rasm ko‘rish">
+    <div class="viewer" id="viewer">
+      <div class="viewer-head">
+        <div class="grow"><div class="viewer-title truncate" id="viewerTitle"></div></div>
+        <button class="icon-btn" id="viewerSend" type="button" aria-label="Chatga yuborish" data-icon="send" data-icon-size="18"></button>
+        <button class="icon-btn" id="viewerClose" type="button" aria-label="Yopish" data-icon="close" data-icon-size="18"></button>
+      </div>
+      <div class="viewer-stage">
+        <img class="viewer-img" id="viewerImage" alt="" draggable="false">
+        <div class="viewer-spinner" aria-hidden="true"></div>
+        <div class="viewer-error">Rasmni yuklab bo‘lmadi.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <p class="sheet-sub" id="sheetSub"></p>
+      <div id="sheetBody" class="sheet-list"></div>
+      <div class="sheet-actions"><button class="btn" id="sheetClose" type="button">Yopish</button></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="icons.js?v=170b5f67"></script>
+  <script src="app.js?v=fd7cb51f"></script>
+  <script src="cells.js?v=391687d3" defer></script>
+</body>
+</html>

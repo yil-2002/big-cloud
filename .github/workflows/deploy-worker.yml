@@ -1,43 +1,44 @@
-# ===========================================================================
-# Cloudflare Worker'ni deploy qilish (doimiy manzil: hugecloud.<siz>.workers.dev)
-#
-# Kerakli secret'lar: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" shabloni),
-#                     CLOUDFLARE_ACCOUNT_ID, ORIGIN_SECRET
-# cloudflare/ papkasi o'zgarganda avtomatik, yoki qo'lda (Run workflow).
-# ===========================================================================
+# Deploys the d1-api Worker (bot webhook + Mini App) and applies the D1 schema.
+# Repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts + D1 edit), CLOUDFLARE_ACCOUNT_ID.
+# The Worker's own secrets are already stored in Cloudflare and are not needed here.
 name: deploy-worker
 
 on:
   push:
     branches: [main]
-    paths: ["cloudflare/**", ".github/workflows/deploy-worker.yml"]
+    paths: ["d1-api/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch: {}
 
 permissions:
   contents: read
 
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: d1-api
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Deploy Worker
-        working-directory: cloudflare
+          cache: npm
+          cache-dependency-path: d1-api/package-lock.json
+      - run: npm ci
+      - run: node scripts/version-assets.js --check
+      - run: npm test
+      - name: Apply schema and deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
+          CI: "1"
         run: |
-          # Cloudflare ixtiyoriy: sozlanmagan bo'lsa bot trycloudflare manzili bilan ishlaydi.
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$ORIGIN_SECRET" ]; then
-            echo "::notice::Cloudflare secret'lari yo'q — Worker deploy o'tkazib yuborildi (ixtiyoriy)."
-            exit 0
-          fi
-          npx --yes wrangler@4 deploy
-          printf '%s' "$ORIGIN_SECRET" | npx --yes wrangler@4 secret put ORIGIN_SECRET
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Cloudflare secrets are missing"; exit 1; }
+          npx wrangler d1 execute hugecloud --remote -y --file=schema.sql
+          npx wrangler deploy

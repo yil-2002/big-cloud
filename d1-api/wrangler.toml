@@ -1,0 +1,36 @@
+name = "hugecloud-d1-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Mini App. Files here are served directly; every other path reaches the Worker.
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hugecloud"
+# Created with `npx wrangler d1 create hugecloud`.
+database_id = "20dea7d6-eb4c-4f3a-8ccc-a5f12f28b460"
+
+# Counted per Cloudflare location and approximately: a brake on abuse, not exact accounting.
+[[ratelimits]]
+name = "RL_APP"
+namespace_id = "7301"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "RL_DL"
+namespace_id = "7302"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "RL_WEBHOOK"
+namespace_id = "7303"
+simple = { limit = 1000, period = 10 }
+
+[vars]
+# Public base URL of the MTProto bridge, including its API prefix (e.g. https://host/api).
+BRIDGE_URL = ""
+
+# Secrets (never in this file): `npx wrangler secret put BOT_TOKEN | WEBHOOK_SECRET | LINK_SECRET | API_KEY`.
+# Local development reads them from .dev.vars (git-ignored).

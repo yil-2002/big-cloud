@@ -19,3 +19,14 @@ dist/
 
 # graphify kod grafi artefaktlari (19 MB, repoga kirmasin)
 graphify-out/
+
+# Lokal sirlar va Worker fayllari
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+!.env.example
+*.session
+*.session-journal
+*.key
+hugecloud-bot-profile-backup-*.json

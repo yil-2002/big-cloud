@@ -51,7 +51,7 @@ async def get_client(settings: Settings) -> TelegramClient | None:
 
 async def iter_range(
     client: TelegramClient,
-    chat_id: int | str,
+    chat_id: int | str | None,
     message_id: int,
     offset: int,
     limit: int,

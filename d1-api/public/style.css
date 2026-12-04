@@ -1,0 +1,2695 @@
+
+/* ==========================================================================
+   1. DIZAYN TIZIMI (design tokens)
+   --------------------------------------------------------------------------
+   Ikki mavzu: yorug' (#FFFFFF + korporativ ko'k #0066FF) va qorong'i
+   (#0F172A fon, #1E293B sirtlar). Barcha komponentlar faqat shu
+   o'zgaruvchilardan foydalanadi — shuning uchun mavzu almashtirish bitta
+   atribut (`data-theme`) bilan butun ilovani qayta bo'yaydi.
+   Og'ir gradientlar yo'q: toza SaaS estetika, yumshoq soyalar, 1px chegaralar.
+   ========================================================================== */
+:root {
+  /* --- brend --- */
+  --brand: #0066FF;
+  --brand-hover: #0052CC;
+  --brand-active: #0047B3;
+  --brand-soft: rgba(0, 102, 255, 0.10);
+  --brand-soft-strong: rgba(0, 102, 255, 0.18);
+  --on-brand: #FFFFFF;
+  /* Mavzuga bog'liq bo'lmagan doimiylar: video letterbox har doim qora,
+     media ustidagi spinner/belgilar oq, almashtirgich kaliti (knob) ham oq.
+     Shuning uchun ular faqat :root'da e'lon qilinadi — dark blok qayta yozmaydi. */
+  --media-bg: #000000;
+  --on-media: #FFFFFF;
+  --knob: #FFFFFF;
+
+  /* --- semantik holatlar --- */
+  --success: #16A34A;
+  --success-soft: rgba(22, 163, 74, 0.12);
+  --warning: #D97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+
+  /* --- tipografika --- */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --lh: 1.45;
+
+  /* --- fazo / shakl --- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --r-sm: 8px;  --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-pill: 999px;
+
+  /* --- soyalar (mavzuga qarab o'zgaradi) --- */
+  --sh-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --sh-2: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --sh-3: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --sh-fab: 0 10px 24px rgba(0, 102, 255, 0.34), 0 2px 6px rgba(15, 23, 42, 0.16);
+  --sh-fab-idle: 0 6px 16px rgba(0, 102, 255, 0.26), 0 1px 3px rgba(15, 23, 42, 0.12);
+
+  /* --- animatsiya --- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+
+  /* --- o'lchamlar --- */
+  --header-h: 56px;
+  --tabs-h: 48px;
+  /* Pastki panel geometriyasi: ``--nav-h`` — panelning **o'z** balandligi,
+     ``--nav-gap`` — ekran chetidan suzuvchi bo'shliq, ``--nav-space`` — panel
+     pastdan egallagan **butun** balandlik. Kontent, FAB, toast va ommaviy
+     amallar paneli faqat ``--nav-space`` dan hisoblanadi — shunda panel
+     balandligi o'zgarsa hammasi birga suriladi (ilgari ``--nav-h`` 60px,
+     panel esa 64px + 10px edi va elementlar panelga 2px tegib turardi). */
+  --nav-h: 64px;
+  --nav-gap: 10px;
+  --nav-space: calc(var(--nav-h) + var(--nav-gap));
+  /* iPhone/Face ID: ``viewport-fit=cover`` bilan ikkala inset ham kerak. */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --fab-size: 58px;
+  /* Mobil preview: keng ekranda (desktop/planshet) ilova telefon kengligida
+     markazda ko'rsatiladi — Telegram Mini App har doim mobil ko'rinishda. */
+  --shell-w: 480px;
+
+  /* --- PREMIUM QATLAM: chuqurlik, gradient, harakat, shakl ---------------- */
+  /* Bular mavzu ranglarini o'zgartirmaydi — faqat ularning ustiga boyitadi,
+     shuning uchun ikkala mavzu ham bir xil darajada yaxshilanadi. */
+  /* Faqat mavjud brend tokenlaridan: yangi rang qo'shilmaydi, shuning uchun
+     "og'ir gradientlar yo'q" qoidasi buzilmaydi (2 rang, bir ohang). */
+  --grad-brand: linear-gradient(135deg, var(--brand) 0%, var(--brand-active) 100%);
+  --grad-brand-soft: linear-gradient(135deg, rgba(0, 102, 255, 0.16), rgba(0, 102, 255, 0.03));
+  --grad-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  --grad-surface: linear-gradient(180deg, var(--bg-elevated), var(--surface));
+  --ring: 0 0 0 3px rgba(0, 102, 255, 0.24);
+  --ring-danger: 0 0 0 3px rgba(220, 38, 38, 0.22);
+  --glow-brand: 0 8px 28px rgba(0, 102, 255, 0.28);
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-strong: rgba(255, 255, 255, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.60);
+  --r-2xl: 26px;
+  --r-3xl: 32px;
+  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --dur-enter: 420ms;
+
+  /* --- QATLAM SHKALASI (yagona izchil tartib) -----------------------------
+     kontent < sarlavha < pastki panel < ommaviy amallar paneli < FAB <
+     sheet < pleer < rasm ko'ruvchi < modal < toast < yuklash oynasi.
+     Komponentlar endi ``z-index`` raqamini o'zlari yozmaydi — faqat shu
+     tokenlardan foydalanadi. ``backdrop-filter``/``transform`` stacking
+     context yaratishini unutmang: shuning uchun panel ichidagi elementlar
+     (``.nav-capsule``) o'z qatlamida ``isolation: isolate`` bilan yopiladi. */
+  --z-content: 1;
+  --z-header: 40;
+  --z-nav: 45;
+  --z-bulk: 46;
+  --z-fab-backdrop: 55;
+  --z-fab: 60;
+  --z-sheet: 70;
+  --z-player: 75;
+  --z-viewer: 78;
+  --z-modal: 80;
+  --z-toast: 90;
+  --z-upload: 100;
+
+  /* --- GLASS (Diyor tasdiqlagan Figma spetsifikatsiyasi) ------------------
+     Bu yerda faqat **retsept** (soyalar/gradient kompozitsiyasi) turadi;
+     rang qiymatlari mavzu bloklarida (``[data-theme="light"]`` va
+     ``[data-theme="dark"]``) ALOHIDA beriladi, komponentlarda esa umuman
+     hardcode qilinmaydi. ``backdrop-filter`` qimmat amal — shuning uchun
+     glass faqat bir nechta yirik yuzalarga (sarlavha, pastki panel, sheet,
+     modal) qo'llanadi, ro'yxat kartalariga emas. */
+  --glass-light: 40%;                                            /* Light 0° / 40% */
+  --glass-fill: linear-gradient(180deg,
+      color-mix(in srgb, var(--glass-grad-top) var(--glass-tint), transparent),
+      color-mix(in srgb, var(--glass-grad-bottom) var(--glass-tint), transparent));
+  --glass-inner: inset 0 6px 6px var(--glass-inner-shadow);       /* 03: inner shadow */
+  --glass-frame: inset 0 4px 4px var(--glass-frame-shadow);       /* 05: glass frame  */
+  --glass-hairline-shadow: inset 0 0 0 1px var(--glass-hairline);
+  --glass-shadow: 0 40px var(--glass-shadow-blur) var(--glass-drop-shadow);
+  --glass-raise-shadow: 0 -18px var(--glass-nav-blur) var(--glass-drop-shadow);
+  --glass-header-shadow: 0 10px 40px var(--glass-drop-shadow);
+}
+
+
+/* --- YORUG' MAVZU: toza oq + korporativ ko'k --- */
+:root, :root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --surface: #F5F8FF;
+  --surface-2: #EEF3FB;
+  --surface-3: #E4ECF8;
+  --border: #E3E9F2;
+  --border-strong: #CFDAEA;
+  --text: #0F172A;
+  --text-secondary: #52627A;
+  --text-muted: #8494AB;
+  --overlay: rgba(15, 23, 42, 0.42);
+  --skeleton: linear-gradient(90deg, #EEF3FB 25%, #F7FAFF 37%, #EEF3FB 63%);
+  --track: #E3E9F2;
+  --sh-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --sh-2: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --sh-3: 0 14px 34px rgba(15, 23, 42, 0.12);
+  color-scheme: light;
+
+  /* --- GLASS: YORUG' TEMA (Figma spetsifikatsiyasi qiymatlari) -----------
+     To'yingan gradient (#0063E3 → #3AABFD), oq qirra (#FFFFFF 30%),
+     yumshoq katta soya (#000000 6%, blur 74), Frost ≈ 10px. */
+  --glass-grad-top: #0063E3;                  /* 02: 0%   */
+  --glass-grad-bottom: #3AABFD;               /* 02: 100% */
+  --glass-tint: 14%;                          /* gradient shishaga ohang beradi */
+  --glass-inner-shadow: rgba(0, 0, 0, 0.25);  /* 03: inner shadow */
+  --glass-frame-shadow: rgba(255, 255, 255, 0.30); /* 05: glass frame */
+  --glass-drop-shadow: rgba(0, 0, 0, 0.06);   /* 03: drop shadow */
+  --glass-edge: rgba(255, 255, 255, 0.45);    /* chetdagi yorug' qirra */
+  --glass-hairline: rgba(255, 255, 255, 0.55);/* 1px tashqi chekka */
+  --glass-blur: 10px;                         /* 04: Frost */
+  --glass-saturate: 120%;                     /* 04: Refraction */
+  --glass-shadow-blur: 74px;                  /* 03: drop blur */
+  --glass-nav-blur: 34px;                     /* pastga qaragan soya (panel) */
+  --glass-nav-bg: rgba(255, 255, 255, 0.58);
+  --glass-panel-bg: rgba(255, 255, 255, 0.66);
+  --glass-fallback-bg: rgba(255, 255, 255, 0.97);
+  /* --- SARLAVHA (header): neytral shisha ---------------------------------
+     Tepa panel rangli (ko'k) bo'lmasligi kerak — Diyor shikoyati. Shisha
+     retsepti (blur/qirra/soya) saqlanadi, lekin tus neytral: yorug'da
+     oq-kulrang, qorong'ida neytral to'q. Pastki panel bundan mustaqil
+     (u ``--glass-nav-bg``/``--glass-fill`` bilan ko'k glass bo'lib qoladi). */
+  --glass-header-bg: rgba(255, 255, 255, 0.72);
+  --glass-header-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.24));
+  --glass-header-hairline: rgba(0, 0, 0, 0.10);
+}
+
+/* --- QORONG'I MAVZU: #0F172A fon, #1E293B sirtlar --- */
+:root[data-theme="dark"] {
+  --bg: #0F172A;
+  --bg-elevated: #111C33;
+  --surface: #1E293B;
+  --surface-2: #243349;
+  --surface-3: #2C3D57;
+  --border: #26364D;
+  --border-strong: #35486A;
+  --text: #F1F5F9;
+  --text-secondary: #B6C2D6;
+  --text-muted: #7C8CA6;
+  --overlay: rgba(2, 6, 23, 0.62);
+  --skeleton: linear-gradient(90deg, #1E293B 25%, #26364D 37%, #1E293B 63%);
+  --track: #26364D;
+  --brand-soft: rgba(0, 102, 255, 0.18);
+  --brand-soft-strong: rgba(0, 102, 255, 0.28);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --sh-2: 0 6px 18px rgba(0, 0, 0, 0.42);
+  --sh-3: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --sh-fab: 0 12px 28px rgba(0, 102, 255, 0.40), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --sh-fab-idle: 0 8px 20px rgba(0, 102, 255, 0.30), 0 1px 4px rgba(0, 0, 0, 0.40);
+  /* PREMIUM: shisha yuzalar va sirt gradienti (brend tokenlaridan). */
+  --glass: rgba(17, 28, 51, 0.72);
+  --glass-strong: rgba(17, 28, 51, 0.88);
+  --glass-border: rgba(53, 72, 106, 0.55);
+  color-scheme: dark;
+
+  /* --- GLASS: QORONG'I TEMA (yorug'dan ALOHIDA to'plam) -------------------
+     Qorong'i fonda gradient "kuyib ketmasligi" uchun to'qroq/past yorqinlik
+     (#0A4FA8 → #2E8FE0), oq qirra alfa pasaytirilgan (10–16%), soya esa
+     chuqurroq va qoraroq (#000000 50%), blur 50px. */
+  --glass-grad-top: #0A4FA8;
+  --glass-grad-bottom: #2E8FE0;
+  --glass-tint: 26%;
+  --glass-inner-shadow: rgba(0, 0, 0, 0.45);
+  --glass-frame-shadow: rgba(255, 255, 255, 0.14);
+  --glass-drop-shadow: rgba(0, 0, 0, 0.50);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-hairline: rgba(255, 255, 255, 0.12);
+  --glass-blur: 13px;                          /* qorong'ida blur biroz kattaroq */
+  --glass-saturate: 140%;
+  --glass-shadow-blur: 50px;
+  --glass-nav-blur: 40px;
+  --glass-nav-bg: rgba(17, 28, 51, 0.62);
+  --glass-panel-bg: rgba(17, 28, 51, 0.74);
+  --glass-fallback-bg: rgba(17, 28, 51, 0.98);
+  /* --- SARLAVHA (header): neytral to'q shisha (ko'k tintsiz) ---------------
+     Yuqori alfa (0.90): klassik qorong'i fonda sahifa foni #0F172A (ko'k)
+     bo'lgani uchun past alfa sarlavhaga ko'k tus berardi. To'liq neytral baza
+     (R=G=B) + 0.90 alfa bilan o'lchangan piksel R≈G≈B (delta < 3), blur,
+     qirra va soya saqlanadi. */
+  --glass-header-bg: rgba(18, 18, 18, 0.90);
+  --glass-header-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  --glass-header-hairline: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   2. BAZA
+   ========================================================================== */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  /* iOS'da Mini App to'liq ekranda: kontent pastki paneldan (``--nav-space``)
+     va iPhone home bar'dan (``--safe-b``) hamisha yuqorida tugaydi. */
+  padding-bottom: calc(var(--nav-space) + var(--safe-b) + var(--sp-4));
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { color: var(--brand); text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+svg { display: block; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --- Kommunal sinflar --- */
+.row { display: flex; align-items: center; gap: var(--sp-2); }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.col { display: flex; flex-direction: column; gap: var(--sp-2); }
+.grow { flex: 1 1 auto; min-width: 0; }
+.muted { color: var(--text-muted); }
+.secondary { color: var(--text-secondary); }
+.mono { font-variant-numeric: tabular-nums; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hidden { display: none !important; }
+.center { display: flex; align-items: center; justify-content: center; }
+
+/* --- Monoxrom hairline SVG ikonkalar (Diyor #2: emoji o'rniga) -----------
+   ``svgIcon()`` chiqargan SVG'lar va statik ``data-icon`` o'rinbosarlari
+   uchun yagona o'lcham/markazlash qoidalari. Rang ``currentColor``. */
+.ic { display: block; flex: 0 0 auto; }
+.ic-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 0; }
+[data-icon] {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; line-height: 0; vertical-align: middle;
+}
+[data-icon] > .ic { display: block; }
+/* Ikonka + matn yonma-yon turganda vertikal markaz bir xil bo'lsin. */
+.chip > .ic, .btn > .ic, .panel-title > .ic, .hint > .ic,
+.bulk-bar .btn > .ic, .toast .ic { vertical-align: middle; }
+
+/* ==========================================================================
+   3. KOMPNONENTLAR
+   ========================================================================== */
+
+/* --- 3.1 Sarlavha (header) --- */
+.pro-badge {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  padding: 2px 8px;
+  flex: 0 0 auto; line-height: 1;
+}
+
+.app-header {
+  /* ``top: 0`` va ``--safe-t``: iPhone notch/status bar ostiga tushmasligi
+     uchun sarlavha balandligi inset qadar oshadi va ichki padding beriladi
+     (avval inset hisobga olinmagan edi — ``viewport-fit=cover`` bilan
+     sarlavha notch ostida qolardi). */
+  position: sticky; top: 0; z-index: var(--z-header);
+  height: calc(var(--header-h) + var(--safe-t));
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--safe-t) var(--sp-4) 0;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: var(--sp-2); flex: 1 1 auto; min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; flex: 0 0 30px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--on-brand);
+  display: grid; place-items: center;
+  box-shadow: var(--sh-1);
+}
+.brand-name { font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: -2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.header-actions {
+  display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; flex: 0 0 auto;
+}
+
+.icon-btn {
+  width: 38px; height: 38px; flex: 0 0 auto;
+  border-radius: var(--r-md);
+  display: grid; place-items: center;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn.is-active { color: var(--brand); border-color: var(--brand-soft-strong); background: var(--brand-soft); }
+
+/* Mavzu tugmasi: ikki belgi ustma-ust, aylanish animatsiyasi bilan */
+.theme-toggle { position: relative; overflow: hidden; overflow: clip; }
+/* Ikkala belgi ham tugma markazida: ``inset:0`` + flex (margin:auto emas —
+   u SVG'ni yuqori chap burchakka yopishib qolishiga sabab bo'lardi). */
+.theme-toggle .icon-sun, .theme-toggle .icon-moon {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease);
+}
+.theme-toggle .icon-sun svg, .theme-toggle .icon-moon svg { display: block; }
+
+/* Til tugmasi: globus + joriy til kodi */
+.lang-btn { position: relative; padding: 0; gap: 0; }
+.lang-btn .lang-btn-code {
+  position: absolute; right: -3px; bottom: -3px;
+  min-width: 16px; height: 14px; padding: 0 3px;
+  display: grid; place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--brand); color: var(--on-brand);
+  font-size: 8.5px; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+  border: 1.5px solid var(--bg-elevated);
+}
+.lang-row {
+  display: flex; align-items: center; gap: var(--sp-3);
+  width: 100%; padding: 10px var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); font-size: var(--fs-sm); font-weight: 600;
+  text-align: left; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+.lang-row:active { transform: scale(0.985); }
+.lang-row.is-active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.lang-row-code {
+  flex: 0 0 auto; width: 36px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border);
+  font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.04em;
+}
+.lang-row.is-active .lang-row-code { background: var(--brand); color: var(--on-brand); border-color: transparent; }
+.lang-row-check { flex: 0 0 auto; font-weight: 800; color: var(--brand); }
+:root[data-theme="dark"] .theme-toggle .icon-sun { transform: translateY(120%) rotate(-40deg); opacity: 0; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { transform: translateY(0) rotate(0); opacity: 1; }
+:root[data-theme="light"] .theme-toggle .icon-sun { transform: translateY(0) rotate(0); opacity: 1; }
+:root[data-theme="light"] .theme-toggle .icon-moon { transform: translateY(-120%) rotate(40deg); opacity: 0; }
+
+/* --- 3.2 Qidiruv --- */
+.search-wrap { padding: var(--sp-3) var(--sp-4) 0; }
+.search {
+  display: flex; align-items: center; gap: var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 0 var(--sp-3);
+  height: 42px;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.search:focus-within { border-color: var(--brand); background: var(--bg-elevated); box-shadow: 0 0 0 3px var(--brand-soft); }
+.search input {
+  flex: 1 1 auto; min-width: 0;
+  border: 0; background: none; outline: none;
+  font-size: var(--fs-md);
+}
+.search input::placeholder { color: var(--text-muted); }
+.search .clear-search { color: var(--text-muted); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.search .clear-search:hover { background: var(--surface-2); color: var(--text); }
+
+/* --- 3.3 Guruh chip'lari (monoxrom SVG ikonkalar) --- */
+.tabs {
+  display: flex; gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+/* Papkalar paneli: breadcrumb + papka chiplari (tabs bilan bir uslub) */
+.folder-bar {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px var(--sp-4) var(--sp-2);
+}
+.folder-bar::-webkit-scrollbar { display: none; }
+.folder-bar:empty { display: none; }
+.folder-crumb {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 30px; padding: 0 var(--sp-2);
+  border: none; background: none;
+  color: var(--text-muted);
+  font-size: var(--fs-xs); font-weight: 600;
+  white-space: nowrap; cursor: pointer;
+}
+.folder-crumb:hover { color: var(--text); }
+.folder-crumb.is-current { color: var(--text); cursor: default; }
+.folder-crumb-sep { color: var(--text-muted); opacity: 0.5; flex: 0 0 auto; }
+.folder-chip {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs); font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--dur-fast) var(--ease);
+}
+.folder-chip:hover { border-color: var(--accent); color: var(--text); }
+.folder-chip .count { opacity: 0.65; font-weight: 500; }
+.folder-chip.folder-new { border-style: solid; }
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm); font-weight: 600;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: all var(--dur-fast) var(--ease);
+}
+.chip:hover { border-color: var(--border-strong); color: var(--text); }
+.chip.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+  box-shadow: var(--sh-1);
+}
+.chip .count {
+  font-size: var(--fs-xs); font-weight: 700;
+  padding: 1px 6px; border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--text-muted);
+}
+.chip.is-active .count { background: rgba(255, 255, 255, 0.22); color: var(--on-brand); }
+
+/* --- 3.4 Ikkinchi darajali panel (saralash / ko'rinish) --- */
+.subbar {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
+}
+.select {
+  height: 34px; padding: 0 var(--sp-5) 0 var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm); font-weight: 600;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.segmented {
+  display: inline-flex; padding: 2px; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.segmented button {
+  width: 32px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--text-muted);
+  transition: all var(--dur-fast) var(--ease);
+}
+.segmented button.is-active { background: var(--bg-elevated); color: var(--brand); box-shadow: var(--sh-1); }
+
+/* --- 3.5 Fayl kartalari --- */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: var(--sp-3);
+  padding: 0 var(--sp-4) var(--sp-6);
+}
+.file-list { display: flex; flex-direction: column; gap: var(--sp-2); padding: 0 var(--sp-4) var(--sp-6); }
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.card:hover { border-color: var(--border-strong); box-shadow: var(--sh-2); background: var(--surface-2); }
+.card:active { transform: scale(0.985); }
+.card.is-pinned { border-color: var(--brand-soft-strong); background: var(--brand-soft); }
+
+.file-list .card { flex-direction: row; align-items: center; padding: var(--sp-2) var(--sp-3); gap: var(--sp-3); }
+
+.card-thumb {
+  width: 100%; aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  display: grid; place-items: center;
+  font-size: 30px;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.file-list .card-thumb { width: 44px; height: 44px; flex: 0 0 44px; aspect-ratio: 1; font-size: 20px; }
+.card-thumb .thumb-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  /* Blur-up: yuklanish jarayonida xira, tayyor bo'lgach silliq ravshanlashadi */
+  opacity: 0; filter: blur(8px);
+  transition: opacity var(--dur-slow) var(--ease-out), filter var(--dur-slow) var(--ease-out);
+}
+.card-thumb .thumb-img.is-loaded { opacity: 1; filter: blur(0); }
+/* Video davomiyligi nishoni — pastki-o'ng burchak */
+.dur-badge {
+  position: absolute; right: 6px; bottom: 6px;
+  padding: 1px 6px; border-radius: var(--r-sm);
+  background: rgba(2, 6, 23, 0.72); color: var(--on-media);
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+  line-height: 16px;
+}
+.card-thumb .play-badge {
+  position: absolute; inset: 0; margin: auto;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55); color: var(--on-media);
+  display: grid; place-items: center;
+  backdrop-filter: blur(2px);
+  opacity: 0; transform: scale(0.8);
+  transition: all var(--dur) var(--ease-out);
+}
+.card:hover .play-badge, .card:focus-visible .play-badge { opacity: 1; transform: scale(1); }
+
+.card-name { font-size: var(--fs-sm); font-weight: 600; word-break: break-word; }
+.card-meta { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+
+.card-actions { display: flex; gap: 4px; margin-top: auto; }
+.file-list .card-actions { margin: 0 0 0 auto; }
+.mini-btn {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  color: var(--text-muted);
+  transition: all var(--dur-fast) var(--ease);
+}
+.mini-btn:hover { background: var(--surface-3); color: var(--text); }
+.mini-btn:active { transform: scale(0.9); background: var(--surface-3); }
+.mini-btn.is-on { color: var(--brand); }
+.mini-btn.is-danger:hover { background: var(--danger-soft); color: var(--danger); }
+.mini-btn svg { display: block; }
+
+/* Meta qatordagi ikonka + raqam (ko'rish ikonkasi SVG) */
+.meta-ico { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+.meta-ico svg { display: block; opacity: 0.75; }
+
+.badge {
+  position: absolute; top: 10px; left: 10px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: var(--r-pill);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+  background: var(--brand); color: var(--on-brand);
+  box-shadow: var(--sh-1);
+}
+.badge svg { display: block; }
+.badge.archived { background: var(--success); }
+.file-list .badge { position: static; }
+
+/* --- 3.6 Bo'sh holat / yuklanmoqda / xato --- */
+.empty {
+  padding: var(--sp-8) var(--sp-5);
+  text-align: center; color: var(--text-secondary);
+}
+.empty-art {
+  width: 76px; height: 76px; margin: 0 auto var(--sp-4);
+  border-radius: var(--r-xl);
+  background: var(--brand-soft); color: var(--brand);
+  display: grid; place-items: center;
+}
+.empty h3 { font-size: var(--fs-lg); margin-bottom: 6px; color: var(--text); letter-spacing: -0.01em; }
+.empty p { font-size: var(--fs-sm); max-width: 34ch; margin: 0 auto; }
+
+.skeleton-card {
+  border-radius: var(--r-lg); border: 1px solid var(--border);
+  background: var(--surface); padding: var(--sp-3);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+}
+.skeleton-line { height: 12px; border-radius: 6px; background: var(--skeleton); background-size: 400% 100%; animation: shimmer 1.3s ease infinite; }
+.skeleton-thumb { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-md); background: var(--skeleton); background-size: 400% 100%; animation: shimmer 1.3s ease infinite; }
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+/* --- 3.7 Tugmalar --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  height: 44px; padding: 0 var(--sp-5);
+  border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-size: var(--fs-md); font-weight: 600;
+  transition: all var(--dur-fast) var(--ease);
+}
+.btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; pointer-events: none; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); box-shadow: var(--sh-1); }
+.btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn-primary:active { background: var(--brand-active); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--surface); color: var(--text); }
+.btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+.btn-danger:hover { background: var(--danger); color: var(--on-brand); }
+.btn-block { width: 100%; }
+.btn-sm { height: 34px; padding: 0 var(--sp-3); font-size: var(--fs-sm); border-radius: var(--r-sm); }
+
+/* --- 3.8 Pastki navigatsiya --- */
+.bottom-nav {
+  position: fixed; bottom: calc(var(--safe-b) + var(--nav-gap));
+  left: 50%; transform: translateX(-50%);
+  width: min(calc(100% - 24px), calc(var(--shell-w) - 24px));
+  height: var(--nav-h); padding: 8px; border-radius: var(--r-pill);
+  /* Glass: fon + spetsifikatsiya gradienti + oq qirra + yumshoq soya.
+     ``isolation: isolate`` panel ichidagi ``.nav-capsule`` ni shu qatlamda
+     yopadi (``backdrop-filter`` va ``transform`` allaqachon stacking context
+     yaratadi — endi bu niyat aniq ifodalangan). */
+  background: var(--glass-nav-bg);
+  background-image: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-raise-shadow), var(--glass-frame), var(--glass-hairline-shadow);
+  isolation: isolate;
+  z-index: var(--z-nav); display: flex; align-items: stretch;
+}
+.bottom-nav button {
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--text-muted); font-size: var(--fs-xs); font-weight: 600;
+  transition: color var(--dur-fast) var(--ease);
+  position: relative; z-index: 1;
+}
+.bottom-nav button.is-active { color: var(--brand); }
+.nav-capsule {
+  position: absolute; top: 8px; bottom: 8px; left: 0; width: 0; z-index: 0;
+  border-radius: var(--r-pill); background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1), width 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* Bo'limlar butun kenglik bo'ylab teng taqsimlanadi (har biri ``flex: 1``).
+   Ilgari o'ng tomonda FAB uchun 84px bo'sh joy qoldirilardi — natijada
+   4 ta tugma chapga siqilib, o'ng tomonda katta bo'shliq qolardi. FAB esa
+   navigatsiya panelining **ustida** suzadi, shuning uchun bu joy kerak emas. */
+
+/* ==========================================================================
+   4. SUZUVCHI AMALLAR PANELI (Floating Action Toolbar)
+   --------------------------------------------------------------------------
+   Talab: pastki o'ng burchakda **qo'zg'almas**, ko'tarilgan soyali, zamonaviy
+   "pill" uslubidagi "Yuklash" va "Import" tugmalari. Asosiy FAB bosilganda
+   pill'lar yuqoriga siljiydi (staggered), fon bosilsa yopiladi.
+   ========================================================================== */
+.fab-dock {
+  position: fixed;
+  right: var(--sp-4);
+  /* Panelning **haqiqiy** egallagan balandligi + nafas olish bo'shlig'i
+     (avval 2px tegib turardi). */
+  bottom: calc(var(--nav-space) + var(--safe-b) + var(--sp-3));
+  z-index: var(--z-fab);
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-3);
+  pointer-events: none;
+}
+.fab-dock > * { pointer-events: auto; }
+
+.fab-action {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  height: 46px; padding: 0 var(--sp-5) 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: var(--fs-md); font-weight: 700;
+  box-shadow: var(--sh-3);
+  opacity: 0; transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out),
+              background var(--dur-fast) var(--ease);
+}
+.fab-action .fab-ico {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand);
+}
+.fab-action:hover { background: var(--surface); }
+.fab-action:active { transform: translateY(0) scale(0.97); }
+.fab-action.is-primary {
+  background: var(--brand); border-color: var(--brand); color: var(--on-brand);
+  box-shadow: var(--sh-fab);
+}
+.fab-action.is-primary .fab-ico { background: rgba(255, 255, 255, 0.22); color: var(--on-brand); }
+.fab-action.is-primary:hover { background: var(--brand-hover); }
+
+.fab-dock.is-open .fab-action {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+/* Staggered ochilish: Import birinchi, Upload ikkinchi (yuqoridan pastga) */
+.fab-dock.is-open .fab-action:nth-child(1) { transition-delay: 60ms; }
+.fab-dock.is-open .fab-action:nth-child(2) { transition-delay: 0ms; }
+
+.fab-main {
+  width: var(--fab-size); height: var(--fab-size);
+  border-radius: 50%;
+  background: var(--brand); color: var(--on-brand);
+  display: grid; place-items: center;
+  box-shadow: var(--sh-fab-idle);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease),
+              background var(--dur-fast) var(--ease);
+}
+.fab-main:hover { background: var(--brand-hover); box-shadow: var(--sh-fab); }
+.fab-main:active { transform: scale(0.93); }
+.fab-main .icon-plus { transition: transform var(--dur-slow) var(--ease-out); }
+.fab-dock.is-open .fab-main { transform: rotate(135deg); box-shadow: var(--sh-fab); }
+
+.fab-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-fab-backdrop);
+  background: var(--overlay);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+  backdrop-filter: blur(1px);
+}
+.fab-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+/* Upload uchun yashirin fayl tanlagich */
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ==========================================================================
+   5. SHEET (pastdan chiquvchi panel) va MODAL
+   ========================================================================== */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-sheet);
+  background: var(--overlay);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.sheet {
+  width: 100%; max-width: 560px;
+  max-height: 86vh; overflow-y: auto;
+  background: var(--glass-panel-bg);
+  background-image: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-bottom: 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  box-shadow: var(--glass-raise-shadow), var(--glass-frame), var(--glass-hairline-shadow);
+  padding: var(--sp-2) var(--sp-4) calc(var(--sp-5) + var(--safe-b));
+  transform: translateY(12px);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+/* ``backdrop-filter`` FAQAT ochiq holatda yoqiladi: yopiq sheet/modal
+   (opacity: 0) uchun blur hisoblash sof isrof — telefonda kadr tezligini
+   tushiradi (spetsifikatsiyadagi ishlash ogohlantirishi). */
+.sheet-backdrop.is-open .sheet {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+.sheet-backdrop.is-open .sheet { transform: translateY(0); }
+.sheet-grip { width: 38px; height: 4px; border-radius: var(--r-pill); background: var(--border-strong); margin: 6px auto var(--sp-3); }
+.sheet-title { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 2px; letter-spacing: -0.01em; }
+.sheet-sub { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--sp-4); }
+.sheet-actions { display: flex; gap: var(--sp-2); margin-top: var(--sp-4); }
+.sheet-actions .btn { flex: 1 1 0; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--sp-3); }
+.field label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-secondary); }
+.input, .textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0 var(--sp-3);
+  height: 44px;
+  outline: none;
+  font-size: var(--fs-md);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.textarea { height: auto; min-height: 76px; padding: var(--sp-3); resize: vertical; }
+.input:focus, .textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); background: var(--bg-elevated); }
+.input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+.hint { font-size: var(--fs-xs); color: var(--text-muted); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; }
+.switch { position: relative; width: 46px; height: 27px; flex: 0 0 46px; border-radius: var(--r-pill); background: var(--surface-3); transition: background var(--dur) var(--ease); }
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 21px; height: 21px; border-radius: 50%; background: var(--knob);
+  box-shadow: var(--sh-1);
+  transition: transform var(--dur) var(--ease-out);
+}
+.switch.is-on { background: var(--brand); }
+.switch.is-on::after { transform: translateX(19px); }
+
+/* --- Modal (tasdiqlash) --- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: var(--overlay);
+  display: grid; place-items: center; padding: var(--sp-5);
+  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
+}
+.modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.modal {
+  width: 100%; max-width: 380px;
+  background: var(--glass-panel-bg);
+  background-image: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-xl);
+  box-shadow: var(--glass-shadow), var(--glass-inner), var(--glass-hairline-shadow);
+  padding: var(--sp-5);
+  transform: scale(0.96); transition: transform var(--dur) var(--ease-out);
+}
+.modal-backdrop.is-open .modal {
+  transform: scale(1);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+.modal h3 { font-size: var(--fs-lg); margin-bottom: 6px; }
+.modal p { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* --- Toast --- */
+.toast-stack {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--nav-space) + var(--safe-b) + 70px);
+  z-index: var(--z-toast);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-sm); font-weight: 600;
+  box-shadow: var(--sh-3);
+  animation: toast-in var(--dur-slow) var(--ease-out);
+}
+.toast.is-out { animation: toast-out var(--dur) var(--ease) forwards; }
+.toast.error { background: var(--danger); color: var(--on-brand); }
+.toast.success { background: var(--success); color: var(--on-brand); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+/* --- Upload Overlay --- */
+.upload-ov {
+  position: fixed; inset: 0; z-index: var(--z-upload);
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4);
+  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
+}
+.upload-ov.is-open { opacity: 1; pointer-events: auto; }
+.dz {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: var(--sp-5);
+  text-align: center;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.dz.is-over { border-color: var(--brand); background: var(--brand-soft); }
+.dz-ico { display: flex; justify-content: center; margin-bottom: 8px; color: var(--text-secondary); }
+.dz-title { font-size: var(--fs-lg); font-weight: 600; margin-bottom: 4px; }
+.dz-hint { font-size: var(--fs-sm); color: var(--text-muted); }
+.up-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.up-tile {
+  position: relative; width: 132px; height: 132px;
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--surface-2);
+  animation: up-pop 520ms cubic-bezier(.2,.8,.2,1) both;
+}
+.up-ghost {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; filter: grayscale(1) brightness(.32);
+}
+.up-real {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  -webkit-clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0);
+  clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0);
+}
+.up-pct {
+  position: absolute; inset-inline: 0; bottom: 6px; text-align: center;
+  color: var(--on-media); font-weight: 800; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px rgba(2,6,23,.6);
+}
+.up-name {
+  position: absolute; inset-inline: 0; top: 6px; padding: 0 6px; text-align: center;
+  color: var(--on-media); font-size: var(--fs-xs);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@keyframes up-pop {
+  from { opacity: 0; transform: translateY(18px) scale(.86); }
+  to { opacity: 1; transform: none; }
+}
+#uploadPercent { font-size: var(--fs-2xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+#uploadName { font-size: var(--fs-md); color: var(--text); font-weight: 600; text-align: center; max-width: 80vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#uploadStatus { font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
+
+/* ==========================================================================
+   5b. YOPIQ QATLAMLAR BOSISHNI USHLAMASLIGI SHART
+   --------------------------------------------------------------------------
+   ``pointer-events: none`` ota-onada turganda ham bolalar ``auto`` bo'lsa
+   hit-test'ga qaytadi. Eng yorqin misol: yopiq pleerning
+   ``.player-info-bottom > * { pointer-events: auto }`` qoidasi butun pastki
+   ekran tasmasini (progress, vaqt, sarlavha, "ilovada ochish" tugmasi)
+   ko'rinmas holda ushlab turardi va pastki navigatsiyaning 4 tugmasidan
+   3 tasini to'sib qo'yardi (``elementFromPoint`` -> ``#timeCurrent``,
+   ``.player-info-meta``; sintetik tap ``#playerBackdrop`` ga tushardi).
+   Shuning uchun yopiq holatda butun daraxtni majburiy o'chiramiz. */
+.player-backdrop:not(.is-open),
+.player-backdrop:not(.is-open) *,
+.viewer-backdrop:not(.is-open),
+.viewer-backdrop:not(.is-open) *,
+.sheet-backdrop:not(.is-open),
+.sheet-backdrop:not(.is-open) *,
+.modal-backdrop:not(.is-open),
+.modal-backdrop:not(.is-open) *,
+.fab-backdrop:not(.is-open),
+.fab-backdrop:not(.is-open) *,
+.upload-ov:not(.is-open),
+.upload-ov:not(.is-open) * {
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   6. ZAMONAVIY PLEER (client-side, maxsus boshqaruv)
+   --------------------------------------------------------------------------
+   Brauzer <video>/<audio> elementlari ustiga to'liq maxsus UI: progress +
+   buferlash zonalari, ovoz, tezlik, ±10s, fullscreen/PiP, klaviatura
+   qisqartmalari, Media Session (qulf ekrani boshqaruvi). Silliq buferlash
+   uchun "waiting/seeking" spinner'lari va ticket muddati tugaganda avtomatik
+   yangilash (retry) mantiqi JS qismida.
+   ========================================================================== */
+.player-backdrop {
+  /* Immersiv to'liq ekran: telefonda vertikal joy behuda ketmasin.
+     Eski "suzuvchi karta" (max-width 720, r-xl) olib tashlandi. */
+  position: fixed; inset: 0; z-index: var(--z-player);
+  background: var(--media-bg);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.player-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.player {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--media-bg);
+  border-radius: 0;
+  overflow: hidden;
+  transform: translateY(4%);
+  transition: transform var(--dur-slow) var(--ease-out);
+  touch-action: none; will-change: transform; /* drag-down yopish uchun scroll'ni bloklash */
+}
+.player-backdrop.is-open .player { transform: none; }
+.player.is-dragging { transition: none; }
+
+/* Yuqori panel: scrim ustida suzadi, notch hurmat qilinadi.
+   Gradientlar faqat rgba — og'ir hex-gradient testiga tegmaydi. */
+.player-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: calc(var(--sp-3) + env(safe-area-inset-top, 0px)) calc(var(--sp-4) + env(safe-area-inset-right, 0px)) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-left, 0px));
+  background: linear-gradient(to bottom, rgba(2, 6, 23, 0.78), rgba(2, 6, 23, 0));
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.player-title { font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.01em; color: var(--on-media); }
+.player-sub { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
+.player-head .icon-btn { width: 44px; height: 44px; flex: 0 0 44px; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.16); color: var(--on-media); }
+.player-head .icon-btn:active { transform: scale(0.92); }
+.player-grip {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(6px + env(safe-area-inset-top, 0px));
+  width: 44px; height: 4px; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Sahna: qolgan butun maydonni egallaydi, video contain (letterbox). */
+.player-stage {
+  position: relative; flex: 1; min-height: 0;
+  background: var(--media-bg);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.player-stage.audio-only { background: var(--media-bg); }
+.player-stage video { width: 100%; height: 100%; display: block; background: var(--media-bg); object-fit: contain; }
+
+/* Ikki marta tegish indikatorlari: chapga -10s / o'ngga +10s */
+.skip-ind {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(0.9);
+  width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.14); color: var(--on-media);
+  font-size: var(--fs-sm); font-weight: 800; font-variant-numeric: tabular-nums;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.skip-ind.left { left: 8%; }
+.skip-ind.right { right: 8%; }
+.skip-ind.is-active { opacity: 1; transform: translateY(-50%) scale(1); }
+
+/* Keyingi/oldingi faylga o'tishda nom "peek" ko'rinishi */
+.player-peek {
+  position: absolute; left: 50%; bottom: 24%;
+  transform: translate(-50%, 8px);
+  max-width: 78%; padding: 6px 14px; border-radius: var(--r-pill);
+  background: rgba(2, 6, 23, 0.72); color: var(--on-media);
+  font-size: var(--fs-xs); font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.player-peek.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* Ijro paytida boshqaruv avtomatik yashirinadi (3s) — tegilsa qaytadi */
+.player.controls-hidden .player-head,
+.player.controls-hidden .player-controls {
+  opacity: 0; pointer-events: none;
+}
+.player.controls-hidden .player-head { transform: translateY(-8px); }
+.player.controls-hidden .player-controls { transform: translateY(8px); }
+.player.controls-hidden { cursor: none; }
+
+/* Audio uchun "vinil" vizuali — audio rejimda letterbox yo'q, katta muqova */
+.audio-art {
+  width: min(52vw, 220px); height: min(52vw, 220px); border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--surface-3) 0 18%, var(--surface-2) 18% 20%, var(--surface) 20% 100%);
+  border: 1px solid var(--border);
+  display: grid; place-items: center;
+  color: var(--brand);
+  box-shadow: var(--sh-2);
+  animation: spin 9s linear infinite;
+  animation-play-state: paused;
+}
+.player.is-playing .audio-art { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── AI Premium muqova: rasm preview + 90° burilish + aura ─────────────────── */
+/* 90° burilish alohida o'ramda (`.art-turn`) — vinilning 360° `spin` animatsiyasi
+   bilan to'qnashmasligi uchun. Ikkalasi ham `transform` ni boshqaradi. */
+.art-turn { position: relative; display: grid; place-items: center; }
+.art-turn.is-turn-in { animation: art-turn-in 640ms cubic-bezier(.16,.84,.24,1.02) both; }
+@keyframes art-turn-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(.86); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+/* Trek almashganda: haqiqiy chorak burilish (3D rotateY 90°) */
+.art-turn.is-track-flip { animation: art-flip 560ms cubic-bezier(.3,.8,.2,1) both; }
+@keyframes art-flip {
+  0%   { transform: perspective(900px) rotateY(0deg) scale(1); opacity: 1; }
+  49%  { transform: perspective(900px) rotateY(88deg) scale(.94); opacity: .35; }
+  51%  { transform: perspective(900px) rotateY(-88deg) scale(.94); opacity: .35; }
+  100% { transform: perspective(900px) rotateY(0deg) scale(1); opacity: 1; }
+}
+/* Ambient yorug'lik: muqova rasm bo'lsa — o'shandan, bo'lmasa gradientdan */
+.art-ambient {
+  position: absolute; inset: -16%; border-radius: 50%;
+  background-color: transparent;
+  background-image: radial-gradient(circle at 50% 45%,
+    var(--art-h1, var(--brand)) 0%, var(--art-h2, var(--surface-2)) 58%, transparent 72%);
+  background-size: cover; background-position: center;
+  filter: blur(34px) saturate(1.3);
+  opacity: .32; pointer-events: none; transform: scale(.92);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease-out);
+}
+.player.is-playing .art-ambient { animation: art-breathe 4.6s var(--ease) infinite alternate; }
+@keyframes art-breathe {
+  from { transform: scale(.92); opacity: .26; }
+  to   { transform: scale(1.04); opacity: .46; }
+}
+/* Vinil markazidagi rasm preview — dumaloq "yorliq".
+   MUHIM: 360° aylanish endi kvadrat KARTADA emas, shu dumaloq yorliqda.
+   Sabab: karta `animation-play-state: paused` da qanday burchakda qolgan bo'lsa
+   shunday qotib qolardi va kvadrat qiyshiq ko'rinardi. Doira esa har burchakda
+   bir xil ko'rinadi — pauza hech qachon "buzuq" taassurot bermaydi. */
+.audio-art .art-label {
+  position: absolute; left: 27%; top: 27%; width: 46%; height: 46%;
+  border-radius: 50%; object-fit: cover; display: block;
+  background: radial-gradient(circle at 34% 30%, var(--art-h1, var(--brand)) 0%,
+              var(--art-h2, var(--brand-active)) 78%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 22px rgba(0, 0, 0, .35);
+  animation: spin 9s linear infinite;
+  animation-play-state: paused;
+}
+.player.is-playing .audio-art .art-label { animation-play-state: running; }
+.audio-art > svg { transition: opacity var(--dur) var(--ease); }
+.audio-art.has-art > svg { opacity: 0; }
+/* Kvadrat karta endi aylanmaydi — faqat ichidagi dumaloq yorliq. */
+.audio-art { animation: none; }
+/* Premium gradient halqa — mavjud `.audio-art` squircle shakliga mos
+   (keyingi dizayn qatlami `border-radius: var(--r-2xl)` beradi, shuning uchun
+   `inherit` ishlatiladi va halqa faqat chekka bo'ylab chiziladi). */
+.audio-art::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from 210deg, transparent 0 60%, var(--brand) 80%, transparent 94%);
+  -webkit-mask: linear-gradient(rgba(0, 0, 0, 1) 0 0) content-box,
+                linear-gradient(rgba(0, 0, 0, 1) 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .8; pointer-events: none;
+}
+/* Harakatni kamaytirish bu yerda ATAYIN qo'shilmadi: fayldagi markazlashgan
+   `@media (prefers-reduced-motion: reduce)` bloki `*, *::before, *::after` uchun
+   `animation-duration: 0.01ms !important` beradi — u barcha yangi
+   animatsiyalarni (90° burilish, aura, aylanish) o'zi o'chiradi. Alohida blok
+   qo'shilsa, testlar birinchi topilgan blokni tekshiradi va kontrakt buziladi. */
+
+/* Katta markaziy play tugmasi (video ustida) */
+.stage-play {
+  position: absolute; inset: 0; margin: auto;
+  width: 66px; height: 66px; border-radius: 50%;
+  background: rgba(15, 23, 42, 0.6); color: var(--on-media);
+  display: grid; place-items: center;
+  backdrop-filter: blur(6px);
+  opacity: 0; transform: scale(0.86);
+  transition: all var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.player.is-paused .stage-play { opacity: 1; transform: scale(1); pointer-events: auto; }
+/* Sensorli qurilmalarda :hover "yopishib" qoladi — shuning uchun hover faqat sichqonchada */
+@media (hover: hover) {
+  .player-stage:hover .stage-play { opacity: 1; transform: scale(1); pointer-events: auto; }
+}
+/* Ijro paytida markazdagi belgi YASHIRINADI (aks holda ekranda qolib ketadi) */
+.player.is-playing .stage-play { opacity: 0 !important; transform: scale(0.86); pointer-events: none; }
+
+/* Pastki boshqaruv: scrim ustida, gesture-bar hurmat qilinadi */
+.player-controls {
+  position: relative; z-index: 3;
+  padding: var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-right, 0px)) calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)) calc(var(--sp-4) + env(safe-area-inset-left, 0px));
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--on-media);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.progress {
+  position: relative; height: 44px; /* barmoq uchun keng tegish maydoni */
+  display: flex; align-items: center;
+  cursor: pointer; touch-action: none; will-change: transform;
+}
+.progress-track {
+  position: relative; width: 100%; height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  overflow: visible;
+}
+.progress-buffered, .progress-played {
+  position: absolute; top: 0; left: 0; height: 100%;
+  border-radius: var(--r-pill);
+  width: 0%;
+}
+.progress-buffered { background: var(--surface-3); transition: width var(--dur) linear; }
+.progress-played { background: var(--brand); }
+.progress-thumb {
+  position: absolute; top: 50%; left: 0%;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--brand); border: 2px solid var(--bg-elevated);
+  box-shadow: var(--sh-1);
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.progress:hover .progress-thumb, .progress.is-scrubbing .progress-thumb { transform: translate(-50%, -50%) scale(1); }
+/* Pleer scrim'i ustida progress ranglari oq tonlarda o'qiladi */
+.player-controls .progress-track { background: rgba(255, 255, 255, 0.22); }
+.player-controls .progress-buffered { background: rgba(255, 255, 255, 0.34); }
+.player-controls .progress-thumb { border-color: var(--on-media); }
+
+/* Buferlash indikatori — vaqt chizig'i (progress) yonida, kichik.
+   Ekran markazida turmaydi (video ko'rishga halaqit bermaydi) va faqat
+   boshqaruv ko'ringanda — ya'ni ekranga tegilganda — chiqadi.
+   Grid ishlatiladi: `.progress` o'z ustunini to'ldiradi, indikator esa
+   o'ng tomonda turadi (`.progress` qoidalariga tegmasdan). */
+.progress-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.buffering {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--on-media);
+  animation: spin 0.8s linear infinite;
+  opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.player.is-buffering .buffering { opacity: 1; }
+/* Boshqaruv yashirin bo'lsa (foydalanuvchi tegmasa) indikator ko'rinmaydi */
+.player.controls-hidden .buffering { opacity: 0 !important; }
+.progress-tooltip {
+  position: absolute; bottom: 36px; transform: translateX(-50%);
+  padding: 2px 7px; border-radius: var(--r-sm);
+  background: var(--on-media); color: var(--media-bg);
+  font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease);
+}
+.progress:hover .progress-tooltip, .progress.is-scrubbing .progress-tooltip { opacity: 1; }
+
+.player-row { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.player-time { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; min-width: 42px; }
+.ctl-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: rgba(255, 255, 255, 0.85);
+  transition: all var(--dur-fast) var(--ease);
+}
+.ctl-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--on-media); }
+.ctl-btn:active { transform: scale(0.92); }
+.ctl-btn.is-on { color: var(--brand); }
+.ctl-play {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--brand); color: var(--on-brand);
+  display: grid; place-items: center;
+  box-shadow: var(--sh-2);
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.ctl-play:hover { background: var(--brand-hover); }
+.ctl-play:active { transform: scale(0.93); }
+
+.volume { display: flex; align-items: center; gap: 6px; }
+.volume input[type="range"] { width: 78px; }
+.player-controls input[type="range"] { background: rgba(255, 255, 255, 0.22); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: var(--r-pill);
+  background: var(--track); outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--brand); border: 2px solid var(--bg-elevated);
+  box-shadow: var(--sh-1); cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--bg-elevated);
+  background: var(--brand); cursor: pointer;
+}
+.speed-btn {
+  min-width: 46px; height: 44px; padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.speed-btn:hover { color: var(--on-media); border-color: rgba(255, 255, 255, 0.4); }
+
+/* Landscape: bo'yi past ekranlarda boshqaruv zichroq, video butun balandlikni oladi */
+@media (orientation: landscape) and (max-height: 480px) {
+  .player-controls { padding-top: var(--sp-3); padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px)); }
+  .player-row { margin-top: 4px; }
+  .progress { height: 34px; }
+  .ctl-play { width: 46px; height: 46px; }
+  .audio-art { width: 120px; height: 120px; }
+}
+
+/* --- Pleer: uzoq bosishda 2× tezlik belgisi ------------------------------- */
+.ff-badge {
+  position: absolute; top: calc(var(--sp-3) + env(safe-area-inset-top, 0px)); left: 50%;
+  transform: translate(-50%, -6px);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--r-pill);
+  background: rgba(2, 6, 23, 0.7); color: var(--on-media);
+  font-size: var(--fs-sm); font-weight: 800; font-variant-numeric: tabular-nums;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.player.is-fast-forward .ff-badge { opacity: 1; transform: translate(-50%, 0); }
+
+/* --- Pleer: gorizontal surish bilan seek qilish ko'rsatkichi -------------- */
+.seek-preview {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  min-width: 108px; padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-xl);
+  background: rgba(2, 6, 23, 0.72); color: var(--on-media);
+  text-align: center;
+  font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.seek-preview.is-active { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.seek-preview .seek-delta { display: block; font-size: var(--fs-xs); font-weight: 700; opacity: 0.8; }
+
+/* --- Ovoz gesture ko'rsatkichi ------------------------------------------ */
+#volHud {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  min-width: 108px; padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-xl);
+  background: rgba(2, 6, 23, 0.72); color: var(--on-media);
+  text-align: center;
+  font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+#volHud.is-active { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* --- Audio "ekvalayzer" vizuali (vinil ustida) ---------------------------- */
+.audio-art .eq {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+  display: flex; align-items: flex-end; gap: 4px; height: 26px;
+}
+.audio-art { position: relative; }
+.audio-art .eq span {
+  width: 4px; height: 6px; border-radius: var(--r-pill);
+  background: var(--brand);
+  animation: eq-bounce 1s var(--ease) infinite alternate;
+  animation-play-state: paused;
+}
+.player.is-playing .audio-art .eq span { animation-play-state: running; }
+.audio-art .eq span:nth-child(2) { animation-delay: 120ms; }
+.audio-art .eq span:nth-child(3) { animation-delay: 240ms; }
+.audio-art .eq span:nth-child(4) { animation-delay: 360ms; }
+.audio-art .eq span:nth-child(5) { animation-delay: 480ms; }
+@keyframes eq-bounce { from { height: 6px; } to { height: 24px; } }
+
+/* --- Pleer navbati (queue) va tezlik menyusi ------------------------------ */
+.queue-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.queue-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 var(--sp-3);
+  border-radius: var(--r-pill); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-secondary);
+  font-size: var(--fs-sm); font-weight: 700;
+  transition: all var(--dur-fast) var(--ease);
+}
+.queue-toggle.is-on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+.queue-list { display: flex; flex-direction: column; gap: 4px; max-height: 46vh; overflow-y: auto; }
+.queue-item {
+  display: flex; align-items: center; gap: var(--sp-3);
+  width: 100%; padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md); border: 1px solid transparent;
+  background: var(--surface); color: var(--text); text-align: left;
+  font-size: var(--fs-sm);
+}
+.queue-item:hover { border-color: var(--border-strong); }
+.queue-item.is-current { border-color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+.queue-item .q-ico { flex: 0 0 auto; color: var(--text-muted); }
+.queue-item.is-current .q-ico { color: var(--brand); }
+.queue-item .q-meta { font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* --- Rasm ko'ruvchi (lightbox): to'liq ekran, zoom + swipe ---------------- */
+.viewer-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-viewer);
+  background: var(--media-bg);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+  touch-action: none;
+}
+.viewer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.viewer { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+.viewer-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: calc(var(--sp-3) + env(safe-area-inset-top, 0px)) calc(var(--sp-4) + env(safe-area-inset-right, 0px)) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-left, 0px));
+  background: linear-gradient(to bottom, rgba(2, 6, 23, 0.72), rgba(2, 6, 23, 0));
+  color: var(--on-media);
+}
+.viewer-title { font-size: var(--fs-md); font-weight: 700; }
+.viewer-counter { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
+.viewer-head .icon-btn { width: 44px; height: 44px; flex: 0 0 44px; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.16); color: var(--on-media); }
+.viewer-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.viewer-img {
+  /* BARQAROR QUTI: rasm har doim sahnaning to'liq o'lchamini egallaydi
+     (``object-fit: contain`` kontentni letterbox qiladi). Ilgari quti
+     rasmning ichki o'lchamiga bog'liq edi: avval kichik thumbnail, keyin
+     to'liq rasm kelganda element kattalashib "kichikdan-kattaga" sakrardi
+     (layout shift). Endi ochilishda ham, keyingi/oldingi rasmda ham
+     ``getBoundingClientRect()`` o'zgarmaydi. */
+  width: 100%; height: 100%;
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  transform: translate(var(--vx, 0px), var(--vy, 0px)) scale(var(--vz, 1));
+  /* ZOOM-SIZ: ``transform`` uchun transition YO'Q — masshtab faqat barmoq
+     harakati bilan uzluksiz o'zgaradi, ochilish/yopish/almashtirish esa
+     oniy (sakramaydi). O'rniga 130 ms yumshoq opacity cross-fade. */
+  transition: opacity 130ms var(--ease);
+  opacity: 0;
+  will-change: transform;
+  user-select: none; -webkit-user-drag: none;
+}
+/* Rasm (thumbnail yoki to'liq) tayyor bo'lganda yumshoq paydo bo'ladi. */
+.viewer-img.is-ready { opacity: 1; }
+/* Pinch/pan paytida qo'shimcha kechikish bo'lmasin. */
+.viewer.is-zoomed .viewer-img { transition: opacity 130ms var(--ease); }
+.viewer-spinner {
+  position: absolute; top: 50%; left: 50%; margin: -17px 0 0 -17px;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.28); border-top-color: var(--on-media);
+  animation: spin 0.8s linear infinite;
+  opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.viewer.is-loading .viewer-spinner { opacity: 1; }
+.viewer-error {
+  position: absolute; inset: 0; display: none; place-items: center;
+  padding: var(--sp-8); text-align: center; color: var(--on-media);
+  font-size: var(--fs-sm);
+}
+.viewer.has-error .viewer-error { display: grid; }
+.viewer-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-right, 0px)) calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)) calc(var(--sp-4) + env(safe-area-inset-left, 0px));
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.78), rgba(2, 6, 23, 0));
+  color: var(--on-media);
+}
+.viewer-foot .ctl-btn { color: var(--on-media); }
+.viewer-nav { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.viewer-zoom { font-size: var(--fs-xs); font-weight: 700; color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
+
+/* ==========================================================================
+   7. HISOB / STATISTIKA / ULASHISH EKRANLARI
+   ========================================================================== */
+.view { padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-4); }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+}
+.panel-title { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--sp-3); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: var(--sp-3); }
+.stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+}
+.stat-value { font-size: var(--fs-xl); font-weight: 800; letter-spacing: -0.02em; }
+.stat-label { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
+
+/* Eski "limit foizi" ko'rsatkichi (.meter / #quotaMeter) olib tashlandi. */
+
+.cat-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); }
+.cat-row:last-child { border-bottom: 0; }
+.cat-ico { width: 34px; height: 34px; flex: 0 0 34px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 16px; }
+
+.share-item { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); }
+.share-item:last-child { border-bottom: 0; }
+.link-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px var(--sp-3); border-radius: var(--r-pill);
+  background: var(--brand-soft); color: var(--brand);
+  font-size: var(--fs-xs); font-weight: 700;
+  word-break: break-all;
+}
+
+/* --- Kirish ekrani (darvoza) --- */
+.auth-screen {
+  min-height: calc(100vh - var(--nav-space));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--sp-4); padding: var(--sp-6) var(--sp-5); text-align: center;
+}
+.auth-logo {
+  width: 76px; height: 76px; border-radius: 22px;
+  background: var(--brand); color: var(--on-brand);
+  display: grid; place-items: center;
+  box-shadow: var(--sh-fab);
+}
+.auth-card { width: 100%; max-width: 380px; text-align: left; }
+.auth-tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: var(--r-md); border: 1px solid var(--border); margin-bottom: var(--sp-4); }
+.auth-tabs button { flex: 1 1 0; height: 36px; border-radius: 9px; font-weight: 700; font-size: var(--fs-sm); color: var(--text-muted); transition: all var(--dur-fast) var(--ease); }
+.auth-tabs button.is-active { background: var(--bg-elevated); color: var(--brand); box-shadow: var(--sh-1); }
+
+/* --- Sahifa (pagination) --- */
+.pager { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4) var(--sp-6); }
+.pager .page-info { font-size: var(--fs-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* --- Skeleton/bo'sh konteyner --- */
+.scroll-area { min-height: 40vh; }
+
+/* ==========================================================================
+   8. RESPONSIV va HARAKAT SEZUVCHANLIGI
+   ========================================================================== */
+@media (max-width: 380px) {
+  .file-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .brand-sub { display: none; }
+  .volume input[type="range"] { width: 56px; }
+}
+/* --- Mobil preview: keng ekranda telefon ramkasi -------------------------
+   Ilova har qanday ekranda mobil ko'rinishda qoladi. Keng ekranda (desktop,
+   planshet, brauzerdagi "mobile preview" oynasi) kontent telefon kengligida
+   markazga qo'yiladi; qolgan fon neytral bo'lib turadi. Ilgari bu yerda
+   1080px'gacha kengaytiruvchi desktop layout bor edi. */
+@media (min-width: 700px) {
+  html { background: var(--surface-2); }
+  body {
+    width: 100%;
+    max-width: var(--shell-w);
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px var(--border), 0 24px 60px rgba(15, 23, 42, 0.24);
+  }
+  /* Fon nuri telefon ramkasidan tashqariga chiqmasin */
+  body::before {
+    left: 50%; right: auto;
+    width: min(100%, var(--shell-w));
+    transform: translateX(-50%);
+  }
+  /* Qo'zg'almas qatlamlar ham telefon kengligida markazlashadi.
+     Pleer (``.player-backdrop``) bundan mustasno: video landscape'da butun
+     ekranni egallashi kerak. */
+  .sheet-backdrop, .modal-backdrop,
+  .fab-backdrop, .bulk-bar {
+    left: 50%; right: auto;
+    width: 100%;
+    max-width: var(--shell-w);
+    transform: translateX(-50%);
+  }
+  .fab-dock {
+    right: calc(50% - (var(--shell-w) / 2) + var(--sp-4));
+  }
+  .toast-stack { width: min(calc(100% - (2 * var(--sp-4))), 420px); }
+  /* Ko'p tanlash paneli ramka ichida 12px chekinishni saqlaydi */
+  .bulk-bar { width: calc(100% - (2 * var(--sp-3))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Harakat kamaytirilganda qimmat blur ham kamaytiriladi (batareya/CPU).
+     ``!important`` — v2 qatlami (``html[data-design="v2"] ...``) selektor
+     kuchi bo'yicha ustun turadi, foydalanuvchi sozlamasi esa har qanday
+     dizayn qatlamidan ustun bo'lishi shart. */
+  .app-header, .bottom-nav,
+  .sheet-backdrop.is-open .sheet,
+  .modal-backdrop.is-open .modal,
+  .bulk-bar.is-open {
+    -webkit-backdrop-filter: blur(4px) saturate(100%) !important;
+    backdrop-filter: blur(4px) saturate(100%) !important;
+  }
+}
+/* Qo'shimcha: `color-mix` qo'llab-quvvatlanmasa (eski brauzerlar) — oddiy fon */
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .app-header, .bottom-nav { background: var(--bg-elevated); }
+}
+/* --- GLASS ZAXIRASI (fallback) -------------------------------------------
+   `backdrop-filter` bo'lmasa (eski WebView, ba'zi Android brauzerlari)
+   shisha "shaffof" ko'rinmay qolmasligi kerak: fon deyarli to'liq bo'yaladi,
+   gradient/qirra/soya saqlanadi. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-header, .bottom-nav,
+  .sheet-backdrop.is-open .sheet,
+  .modal-backdrop.is-open .modal,
+  .bulk-bar.is-open {
+    background-image: none !important;
+    background-color: var(--glass-fallback-bg) !important;
+  }
+  .app-header, .bottom-nav { box-shadow: var(--glass-header-shadow); }
+}
+/* --- HAREKATNI KAMAYTIRISH ----------------------------------------------
+   `prefers-reduced-transparency` (iOS "Shaffoflikni kamaytirish",
+   Windows "Transparency effects" o'chirilgan) — shisha o'rniga qattiq fon. */
+@media (prefers-reduced-transparency: reduce) {
+  .app-header, .bottom-nav,
+  .sheet-backdrop.is-open .sheet,
+  .modal-backdrop.is-open .modal,
+  .bulk-bar.is-open {
+    background-image: none !important;
+    background-color: var(--glass-fallback-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+/* ==========================================================================
+   PREMIUM QATLAM
+   --------------------------------------------------------------------------
+   Mavzu ranglari va tuzilma o'zgarmaydi — faqat shakl, chuqurlik, harakat va
+   detallar boyitiladi. Har bir qoida mavjud klasslarga tayanadi, shuning uchun
+   JavaScript'ga tegish shart emas.
+   ========================================================================== */
+
+/* --- Fon: nozik brend nuri ------------------------------------------------ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20% -10% auto -10%;
+  height: 420px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(60% 100% at 50% 0%, var(--brand-soft) 0%, transparent 72%);
+  opacity: 0.9;
+}
+.view { position: relative; z-index: var(--z-content); }
+/* Kontent qatlami alohida stacking context: hech qanday karta/animatsiya
+   (``will-change: transform`` ham stacking context yaratadi) sarlavha yoki
+   pastki panel ustiga chiqib ketolmaydi. */
+#main { position: relative; z-index: var(--z-content); isolation: isolate; }
+/* DIQQAT: ``.app-header`` (sticky) va ``.bottom-nav`` (fixed) ning
+   ``position`` qiymatiga TEGILMAYDI — ular ``--z-header``/``--z-nav``
+   tokenlari bilan bezak va kontent qatlamidan yuqorida turadi. */
+
+/* --- Sarlavha: neytral shisha + hairline ----------------------------------
+   Diqqat: bu yerda ``--glass-nav-bg``/``--glass-fill`` ISHLATILMAYDI — ular
+   ko'k tintli (pastki panel uchun). Sarlavha o'z neytral tokenlaridan
+   (``--glass-header-*``) oladi: shisha effekti saqlanadi, tus neytral. */
+.app-header {
+  background: var(--glass-header-bg);
+  background-image: var(--glass-header-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid var(--glass-header-hairline);
+  box-shadow: var(--glass-header-shadow), var(--glass-hairline-shadow);
+}
+.brand-mark {
+  background: var(--grad-brand);
+  box-shadow: var(--glow-brand), var(--grad-sheen) inset;
+  border-radius: 14px;
+}
+
+/* --- Pastki navigatsiya: suzuvchi shisha panel ---------------------------- */
+.bottom-nav button { transition: transform var(--dur) var(--ease-spring), color var(--dur) var(--ease); }
+.bottom-nav button:active { transform: scale(0.92); }
+
+/* --- Kartalar: kuchli shakl, ko'tarilish, bosish ---------------------------------- */
+.card {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  background: var(--grad-surface);
+  box-shadow: var(--sh-1);
+  transition: transform var(--dur) var(--ease-spring),
+              box-shadow var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+  will-change: transform;
+}
+.card:hover { box-shadow: var(--sh-2); border-color: var(--border-strong); transform: translateY(-2px); }
+.card:active { transform: scale(0.975); box-shadow: var(--sh-1); }
+.card.is-pinned { border-color: color-mix(in srgb, var(--brand) 42%, var(--border)); }
+.card.is-pinned::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--grad-brand-soft);
+}
+.card-thumb {
+  border-radius: var(--r-lg);
+  background: var(--grad-brand-soft), var(--surface-2);
+  box-shadow: var(--grad-sheen) inset;
+  overflow: hidden;
+}
+.card-thumb::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(15, 23, 42, 0.28));
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.card:hover .card-thumb::after { opacity: 1; }
+
+/* Kartalarning navbat bilan paydo bo'lishi (stagger) */
+@keyframes bc-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+.file-grid > .card, .file-list > .card {
+  animation: bc-rise var(--dur-enter) var(--ease-out) both;
+}
+.file-grid > .card:nth-child(2), .file-list > .card:nth-child(2) { animation-delay: 35ms; }
+.file-grid > .card:nth-child(3), .file-list > .card:nth-child(3) { animation-delay: 70ms; }
+.file-grid > .card:nth-child(4), .file-list > .card:nth-child(4) { animation-delay: 105ms; }
+.file-grid > .card:nth-child(5), .file-list > .card:nth-child(5) { animation-delay: 140ms; }
+.file-grid > .card:nth-child(6), .file-list > .card:nth-child(6) { animation-delay: 175ms; }
+.file-grid > .card:nth-child(7), .file-list > .card:nth-child(7) { animation-delay: 210ms; }
+.file-grid > .card:nth-child(n+8), .file-list > .card:nth-child(n+8) { animation-delay: 240ms; }
+
+/* --- Tugmalar: gradient, ichki yorug'lik, bosish chuqurligi --------------- */
+.btn-primary {
+  background: var(--grad-brand);
+  border: 0;
+  box-shadow: var(--glow-brand), var(--grad-sheen) inset;
+  transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.btn-primary:hover { filter: brightness(1.05); box-shadow: 0 10px 30px rgba(0, 102, 255, 0.34), var(--grad-sheen) inset; }
+.btn-primary:active { transform: scale(0.97); box-shadow: var(--sh-1), var(--grad-sheen) inset; }
+.btn-ghost { transition: background var(--dur) var(--ease), transform var(--dur) var(--ease-spring); }
+.btn-ghost:active { transform: scale(0.97); }
+.btn { border-radius: var(--r-lg); }
+
+/* Kichik tugmalar: tegish maydoni kattaroq va aniqroq shakl */
+.icon-btn, .mini-btn, .ctl-btn { transition: background var(--dur) var(--ease), transform var(--dur) var(--ease-spring), color var(--dur) var(--ease); }
+.icon-btn:active, .mini-btn:active, .ctl-btn:active { transform: scale(0.90); }
+.mini-btn { min-width: 34px; min-height: 34px; border-radius: var(--r-md); }
+.icon-btn { border-radius: 13px; }
+.ctl-play { background: var(--grad-brand); box-shadow: var(--glow-brand), var(--grad-sheen) inset; }
+.ctl-play:active { transform: scale(0.92); }
+
+/* --- Maydonlar: fokus halqasi --------------------------------------------- */
+.input, .textarea, .select {
+  border-radius: var(--r-lg);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+  outline: none;
+}
+.search-wrap, .search { border-radius: var(--r-pill); }
+.search:focus-within { border-color: var(--brand); box-shadow: var(--ring); }
+
+/* --- Chip va segmentlar: tabletka shakli ---------------------------------- */
+.chip, .segmented, .segmented button, .speed-btn, .link-chip, .badge {
+  border-radius: var(--r-pill);
+}
+.chip, .segmented button, .speed-btn {
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+              transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+.chip:active, .segmented button:active, .speed-btn:active { transform: scale(0.95); }
+.chip.is-active, .segmented button.is-active {
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  border-color: transparent;
+  box-shadow: var(--glow-brand), var(--grad-sheen) inset;
+}
+.segmented { padding: 3px; gap: 2px; }
+
+/* --- Karta meta qatori ----------------------------------------------------
+   Muammo: ``.card-meta`` flex elementlari siqilib, "7.8 MB" kabi qiymatlar
+   ikki qatorga bo'linib ketardi ("7.8" / "MB"). Yechim: matnni hech qachon
+   ichidan o'ramiz, tor grid kartada esa eng kam muhim qismni (ko'rishlar
+   soni) yashiramiz — ro'yxat ko'rinishida u saqlanadi. */
+.card-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+.card-meta > span { white-space: nowrap; }
+.card-meta .dot { flex: 0 0 auto; }
+.file-grid .card-meta > span:nth-child(3) {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-grid .card-meta > span:nth-child(4),
+.file-grid .card-meta > span:nth-child(5) { display: none; }
+/* Karta nomi ham tor joyda toza kesilsin */
+.card-name { min-width: 0; }
+
+/* --- Panellar va statistikalar -------------------------------------------- */
+.panel, .auth-card {
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--border);
+  background: var(--grad-surface);
+  box-shadow: var(--sh-2);
+}
+.stat {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  background: var(--grad-brand-soft), var(--bg-elevated);
+  transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+.stat:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
+.stat-value { letter-spacing: -0.02em; }
+
+/* --- Sheet / modal / toast: premium kirish effekti ------------------------ */
+@keyframes bc-sheet-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes bc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bc-pop-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+.sheet {
+  border-radius: var(--r-3xl) var(--r-3xl) 0 0;
+  border: 1px solid var(--glass-edge);
+  border-bottom: 0;
+  box-shadow: var(--glass-raise-shadow), var(--glass-frame), var(--glass-hairline-shadow);
+}
+.sheet.is-open { animation: bc-sheet-in var(--dur-slow) var(--ease-spring); }
+.sheet-backdrop.is-open, .fab-backdrop.is-open { animation: bc-fade-in var(--dur) var(--ease); }
+.modal, .card[role="dialog"] { animation: bc-pop-in var(--dur-slow) var(--ease-spring); }
+.sheet-grip {
+  width: 44px; height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+  opacity: 0.7;
+}
+.sheet-title { letter-spacing: -0.01em; }
+.sheet-actions .btn { border-radius: var(--r-lg); }
+
+.toast {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--sh-3);
+  animation: bc-pop-in var(--dur-slow) var(--ease-spring);
+}
+
+/* --- FAB: brend gradient va halqa ----------------------------------------- */
+.fab-main {
+  background: var(--grad-brand);
+  box-shadow: var(--sh-fab), var(--grad-sheen) inset;
+  transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+.fab-main:active { transform: scale(0.94); }
+.fab-dock.is-open .fab-main { transform: rotate(45deg) scale(0.96); }
+.fab-action {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+  transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+.fab-action:active { transform: scale(0.95); }
+.fab-action.is-primary { background: var(--grad-brand); box-shadow: var(--glow-brand); }
+
+/* --- Pleer ---------------------------------------------------------------- */
+.audio-art {
+  border-radius: var(--r-2xl);
+  background: var(--grad-brand);
+  box-shadow: var(--glow-brand), var(--grad-sheen) inset;
+}
+.volume input[type="range"], .volume { accent-color: var(--brand); }
+
+/* --- Skeleton: yumshoqroq shakl ------------------------------------------- */
+.skeleton-card, .skeleton-thumb, .skeleton-line { border-radius: var(--r-lg); }
+
+/* --- Bo'sh holat ---------------------------------------------------------- */
+.empty-art {
+  border-radius: var(--r-3xl);
+  background: var(--grad-brand-soft);
+  box-shadow: var(--grad-sheen) inset;
+}
+
+/* --- Fokus ko'rinishi (klaviatura) ---------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.btn:focus-visible, .icon-btn:focus-visible, .chip:focus-visible {
+  outline-offset: 3px;
+}
+
+/* --- Harakatni kamaytirish: barcha yangi animatsiyalar o'chadi ------------ */
+@media (prefers-reduced-motion: reduce) {
+  .file-grid > .card, .file-list > .card,
+  .sheet.is-open, .modal, .toast, .card[role="dialog"] {
+    animation: none !important;
+  }
+  .card, .btn, .icon-btn, .mini-btn, .ctl-btn, .fab-main, .fab-action, .stat, .chip,
+  .segmented button, .speed-btn, .bottom-nav button {
+    transition: none !important;
+    transform: none !important;
+  }
+  /* Rasm ko'ruvchi: zoom ham, cross-fade ham umuman animatsiyalanmaydi
+     (``transform`` bu yerda ataylab ``none`` qilinmaydi — zoom funksiyasi
+     saqlanadi, faqat o'tish yo'q). */
+  .viewer-backdrop, .viewer-img { transition: none !important; }
+}
+
+/* --- Ko'p tanlash: panel va tanlangan karta ------------------------------- */
+.bulk-bar {
+  position: fixed; left: 12px; right: 12px;
+  /* Panel ustida, panel bilan bir xil bo'shliqda va **ustida** (z:
+     ``--z-bulk`` 46 > ``--z-nav`` 45) — avval 44 edi va panel chetining
+     2px qismi panel ostida kesilardi. */
+  bottom: calc(var(--nav-space) + var(--safe-b) + var(--sp-3));
+  z-index: var(--z-bulk);
+  display: none; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-panel-bg);
+  background-image: var(--glass-fill);
+  box-shadow: var(--glass-raise-shadow), var(--glass-hairline-shadow);
+}
+.bulk-bar.is-open {
+  display: flex; animation: bc-pop-in var(--dur-slow) var(--ease-spring);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+/* Ko'p tanlashda FAB yashiriladi: aks holda u ommaviy panelning o'ng
+   tomonidagi tugmani to'sib qo'yardi. */
+body.has-selection .fab-dock { display: none; }
+.bulk-count { font-size: var(--fs-sm); font-weight: 700; }
+/* Tanlangan karta: brend halqasi va belgi */
+.card.is-selected {
+  border-color: var(--brand);
+  box-shadow: var(--ring), var(--sh-2);
+}
+.card.is-selected::before {
+  /* Tanlangan karta belgisi: matnli belgi o'rniga monoxrom SVG "check" ni
+     mask sifatida ishlatamiz. Doira brend gradienti bilan to'ldiriladi,
+     belgi esa maskadan "o'yib" tashlanadi (``currentColor`` moslashuvi
+     shart emas — teshik orqali karta foni ko'rinadi). */
+  content: "";
+  position: absolute; top: 8px; right: 8px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--grad-brand);
+  box-shadow: var(--glow-brand);
+  z-index: 2;
+  --check-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  -webkit-mask-image: var(--check-mask), linear-gradient(black, black);
+  -webkit-mask-size: 13px 13px, 100% 100%;
+  -webkit-mask-position: center, center;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: var(--check-mask), linear-gradient(black, black);
+  mask-size: 13px 13px, 100% 100%;
+  mask-position: center, center;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: exclude;
+}
+
+/* --- Tor ekran: premium soyalarni yengillashtirish ------------------------ */
+@media (max-width: 380px) {
+  :root { --r-2xl: 22px; --r-3xl: 26px; }
+  .sheet { border-radius: var(--r-2xl) var(--r-2xl) 0 0; }
+}
+
+
+/* TikTok style Action Rail */
+.action-rail {
+  position: absolute; right: var(--sp-3); bottom: 90px;
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  z-index: 10;
+}
+.action-rail > .action-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.action-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--on-media);
+  display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--dur-fast) var(--ease);
+}
+.action-btn:active { transform: scale(0.92); }
+.action-label {
+  font-size: 11px; color: var(--on-media); font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* TikTok style Bottom Info */
+.player-info-bottom {
+  position: absolute; left: var(--sp-4); bottom: 30px; right: 70px;
+  display: flex; flex-direction: column; gap: 4px; z-index: 10;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  pointer-events: none;
+}
+.player-info-bottom > * { pointer-events: auto; }
+.player-info-title { font-size: var(--fs-md); font-weight: 700; color: var(--on-media); }
+.player-info-meta { font-size: var(--fs-sm); color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 6px; }
+
+/* Majburiy landscape: iOS/WebView'da ``screen.orientation.lock`` mavjud emas,
+   shuning uchun butun pleerni 90° burib ekranga moslashtiramiz (Telegram'dagi
+   kabi).
+
+   MUHIM: `.player-backdrop.is-open .player` (3 klass) animatsiyasi
+   ``transform`` ni yozadi va oddiy `.player.is-forced-landscape` (2 klass) dan
+   ustun bo'ladi — shu sababli selektor ham, ``!important`` ham kerak (jonli
+   xato: aylanish qo'llanmay, faqat o'lcham o'zgargan edi). */
+.player-backdrop.is-open .player.is-forced-landscape,
+.player.is-forced-landscape {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  right: auto !important; bottom: auto !important;
+  width: 100vh !important;
+  height: 100vw !important;
+  width: 100dvh !important;
+  height: 100dvw !important;
+  transform: rotate(90deg) translateY(-100%) !important;
+  transform-origin: top left !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+/* Burilgan rejimda Telegram'dagidek "immersiv" tartib: video butun ekranni
+   egallaydi, boshqaruvlar ustiga gradient bilan qoplanadi (avval video faqat
+   boshqaruvlar ustidagi tor qismda qolardi — jonli shikoyat). */
+.player.is-forced-landscape .player-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
+}
+.player.is-forced-landscape .player-controls {
+  position: absolute !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  z-index: 4;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 0 !important;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.player.is-forced-landscape .player-head { z-index: 5; }
+.player.is-forced-landscape .player-info-bottom { z-index: 5; }
+.player.is-forced-landscape .action-rail { z-index: 5; }
+
+/* Thin Progress */
+.progress {
+  /* Video nomining USTIDA (info bloki ichida) — yupqa seek chizig'i */
+  height: 14px !important; margin: 0 0 2px 0 !important; border-radius: 0 !important;
+  background: transparent !important;
+  position: relative !important; left: auto; right: auto; top: auto;
+  padding: 0;
+  z-index: 11;
+}
+.progress-track { height: 3px !important; border-radius: 0 !important; background: rgba(255,255,255,0.3) !important; }
+.progress-thumb { opacity: 0; transition: opacity var(--dur) var(--ease); }
+.progress:active .progress-thumb, .progress.is-scrubbing .progress-thumb { opacity: 1; }
+.progress-tooltip { bottom: 20px !important; }
+.progress.is-scrubbing .progress-track { height: 8px !important; }
+.progress.is-precise-scrub .progress-tooltip { font-size: var(--fs-md); font-weight: 700; }
+
+.resume-row {
+  display: flex; gap: var(--sp-3);
+  padding: 0 var(--sp-4) var(--sp-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.resume-row::-webkit-scrollbar { display: none; }
+.resume-card {
+  position: relative;
+  flex: 0 0 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-2);
+  display: flex; flex-direction: column; gap: 6px;
+  cursor: pointer;
+}
+.resume-card:active { transform: scale(0.97); }
+.resume-card .rc-close {
+  position: absolute; top: 4px; right: 4px;
+  width: 24px; height: 24px;
+  background: var(--overlay); color: var(--on-brand);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  z-index: 2;
+}
+.resume-card .rc-thumb {
+  width: 100%; aspect-ratio: 16/9;
+  border-radius: 4px; background: var(--surface-2);
+  display: grid; place-items: center;
+  font-size: 24px; overflow: hidden;
+}
+.resume-card .rc-name {
+  font-size: var(--fs-sm); font-weight: 600; 
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.resume-card .rc-meta {
+  font-size: var(--fs-xs); color: var(--text-muted);
+}
+.resume-card .rc-progress {
+  height: 3px; background: var(--surface-3); border-radius: 2px;
+  overflow: hidden; margin-top: auto;
+}
+.resume-card .rc-progress div {
+  height: 100%; background: var(--brand);
+}
+
+.btn-open-app {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--r-md);
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--on-media); font-size: var(--fs-sm); font-weight: 600;
+  width: fit-content; margin-top: 4px; border: 0;
+}
+
+/* ==========================================================================
+   HUGECLOUD v2 — MONOXROM DIZAYN QATLAMI (qo'shimcha)
+   --------------------------------------------------------------------------
+   Bu blok mavjud dizaynni O'CHIRMAYDI: hamma qoida `html[data-design="v2"]`
+   ostida ishlaydi. `classic` rejimda (data-design="classic") ilova avvalgidek
+   ko'rinadi — `window.__setDesign('classic')` bilan qaytarish mumkin.
+
+   Manba: HugeCloud v2 dizayn prototipi (`--ink-0..1000` monoxrom shkalasi,
+   hairline chegaralar, glass yuzalar, mono-shrift meta yozuvlar, spiral fon).
+   ========================================================================== */
+
+html[data-design="v2"] {
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+               "Liberation Mono", monospace;
+}
+
+/* --- 1) TOKENLAR: qorong'i (monoxrom) ------------------------------------ */
+:root[data-design="v2"][data-theme="dark"] {
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --surface-3: #1f1f1f;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f5f5;
+  --text-secondary: #cfcfcf;
+  --text-muted: #a3a3a3;
+  --overlay: rgba(0, 0, 0, 0.75);
+  --skeleton: linear-gradient(90deg, #141414 25%, #1f1f1f 37%, #141414 63%);
+  --track: rgba(255, 255, 255, 0.14);
+  --brand: #ffffff;
+  --brand-hover: #e8e8e8;
+  --brand-active: #cfcfcf;
+  --on-brand: #000000;
+  --brand-soft: rgba(255, 255, 255, 0.08);
+  --brand-soft-strong: rgba(255, 255, 255, 0.16);
+  --ring: 0 0 0 3px rgba(255, 255, 255, 0.20);
+  --glow-brand: 0 8px 28px rgba(0, 0, 0, 0.60);
+  --grad-brand-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.50);
+  --sh-2: 0 6px 18px rgba(0, 0, 0, 0.50);
+  --sh-3: 0 18px 40px rgba(0, 0, 0, 0.62);
+  --sh-fab: 0 10px 26px rgba(0, 0, 0, 0.60);
+  --sh-fab-idle: 0 6px 18px rgba(0, 0, 0, 0.50);
+  --glass: rgba(10, 10, 10, 0.72);
+  --glass-strong: rgba(10, 10, 10, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  /* Monoxrom qatlamda shisha fonlari ham neytral: gradient faqat nozik ohang. */
+  --glass-nav-bg: rgba(10, 10, 10, 0.60);
+  --glass-panel-bg: rgba(10, 10, 10, 0.72);
+  --glass-fallback-bg: rgba(10, 10, 10, 0.98);
+  --glass-header-bg: rgba(10, 10, 10, 0.72);
+  --glass-header-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  --glass-header-hairline: rgba(255, 255, 255, 0.12);
+  /* Glass gradienti ham NEYTRAL: baza palitrasidagi ko'k (#0063E3→#3AABFD)
+     ``--glass-fill`` orqali pastki barga o'tib, monoxrom qatlamda yagona
+     rangli element bo'lib qolardi (Diyor shikoyati). Endi ohang oq. */
+  --glass-grad-top: #ffffff;
+  --glass-grad-bottom: #ffffff;
+  --glass-tint: 8%;
+}
+
+/* --- 2) TOKENLAR: yorug' (monoxrom inversiya) ---------------------------- */
+:root[data-design="v2"][data-theme="light"] {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f5f5;
+  --surface-3: #e8e8e8;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.22);
+  --text: #000000;
+  --text-secondary: #2e2e2e;
+  --text-muted: #767676;
+  --overlay: rgba(255, 255, 255, 0.82);
+  --skeleton: linear-gradient(90deg, #f5f5f5 25%, #e8e8e8 37%, #f5f5f5 63%);
+  --track: rgba(0, 0, 0, 0.14);
+  --brand: #000000;
+  --brand-hover: #1f1f1f;
+  --brand-active: #2e2e2e;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(0, 0, 0, 0.06);
+  --brand-soft-strong: rgba(0, 0, 0, 0.12);
+  --ring: 0 0 0 3px rgba(0, 0, 0, 0.18);
+  --glow-brand: 0 8px 28px rgba(0, 0, 0, 0.12);
+  --grad-brand-soft: linear-gradient(135deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.01));
+  --sh-fab: 0 10px 26px rgba(0, 0, 0, 0.18);
+  --sh-fab-idle: 0 6px 18px rgba(0, 0, 0, 0.14);
+  --glass: rgba(255, 255, 255, 0.80);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(0, 0, 0, 0.10);
+  /* Monoxrom qatlamda shisha fonlari ham neytral. */
+  --glass-nav-bg: rgba(255, 255, 255, 0.62);
+  --glass-panel-bg: rgba(255, 255, 255, 0.70);
+  --glass-fallback-bg: rgba(255, 255, 255, 0.98);
+  --glass-header-bg: rgba(255, 255, 255, 0.76);
+  --glass-header-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.22));
+  --glass-header-hairline: rgba(0, 0, 0, 0.10);
+  /* Glass gradienti NEYTRAL (yorug' monoxrom): baza ko'ki o'rniga qora ohang. */
+  --glass-grad-top: #000000;
+  --glass-grad-bottom: #000000;
+  --glass-tint: 5%;
+}
+
+/* --- 3) SPIRAL FON QATLAMI ---------------------------------------------- */
+/* html foni `--bg`, body shaffof: shunda z-index:-1 dagi canvas html foni
+   ustida, lekin barcha kontent ostida chiziladi. */
+html[data-design="v2"] body { background: transparent; }
+/* Spiral faqat v2 qatlamiga tegishli. Klassik rejimda canvas DOM'da qolib
+   ketishi mumkin (``window.__setDesign('classic')`` uni o'chirmaydi) va
+   uslubsiz <canvas> o'zining ``width``/``height`` atributi bilan (masalan
+   585×1266) chizilib, sahifani gorizontal kengaytirardi: 390px o'rniga
+   877px layout viewport, pastki panel esa ekrandan chiqib ketardi.
+   Shuning uchun bazaviy holat — yashirilgan. */
+#spiral-canvas { display: none; }
+html[data-design="v2"] #spiral-canvas {
+  display: block;
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+  opacity: 0.55;
+}
+html[data-design="v2"][data-theme="light"] #spiral-canvas { opacity: 0.28; }
+/* O'qish qulayligi uchun kontent orqasida yumshoq parda */
+/* Diqqat: `backdrop-filter` faqat bir nechta kichik yuzalarda qoladi —
+   ro'yxatdagi har bir karta uchun blur hisoblash telefonda sezilarli
+   sekinlashtiradi (fon animatsiyasi bilan birga ayniqsa). */
+html[data-design="v2"] .app-header,
+html[data-design="v2"] .bottom-nav,
+html[data-design="v2"] .sheet-backdrop.is-open .sheet,
+html[data-design="v2"] .modal-backdrop.is-open .modal,
+html[data-design="v2"] .bulk-bar.is-open {
+  /* Glass kuchi endi umumiy tokenlardan (``--glass-blur``/``--glass-saturate``)
+     keladi: v2 uchun alohida blur yozish klassik bilan nomuvofiqlik
+     tug'dirardi (klassik 24px, v2 12px). Blur faqat **ko'rinadigan** holatda
+     yoqiladi — yopiq sheet/modal uchun hisoblash sof isrof. */
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* --- 4) TIPOGRAFIKA: meta yozuvlar mono/UPPERCASE ----------------------- */
+html[data-design="v2"] .brand-sub,
+html[data-design="v2"] .card-meta,
+html[data-design="v2"] .stat-label,
+html[data-design="v2"] .panel-title,
+html[data-design="v2"] .sheet-sub,
+html[data-design="v2"] .action-label,
+html[data-design="v2"] .hint,
+html[data-design="v2"] .player-info-meta,
+html[data-design="v2"] .viewer-counter,
+html[data-design="v2"] .pro-badge {
+  font-family: var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* --- 5) SARLAVHA (neytral shisha — ko'k tint yo'q) ---------------------- */
+html[data-design="v2"] .app-header {
+  background: var(--glass-header-bg);
+  background-image: var(--glass-header-fill);
+  border-bottom: 1px solid var(--glass-header-hairline);
+  box-shadow: var(--glass-header-shadow);
+}
+html[data-design="v2"] .brand-mark {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: 11px;
+  box-shadow: none;
+}
+html[data-design="v2"] .brand-name { font-weight: 700; letter-spacing: -0.01em; }
+html[data-design="v2"] .pro-badge {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  font-size: 9.5px;
+  padding: 2px 7px;
+}
+html[data-design="v2"] .icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+html[data-design="v2"][data-theme="light"] .icon-btn { background: rgba(0, 0, 0, 0.04); }
+html[data-design="v2"] .icon-btn:active { background: var(--brand-soft-strong); }
+
+/* --- 6) KARTALAR -------------------------------------------------------- */
+html[data-design="v2"] .card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: none;
+}
+html[data-design="v2"] .card:hover {
+  background: var(--glass-strong);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+html[data-design="v2"] .card.is-pinned {
+  border-color: var(--border-strong);
+  background: var(--brand-soft);
+}
+html[data-design="v2"] .card-thumb { border-radius: 13px; background: var(--media-bg); }
+html[data-design="v2"][data-theme="light"] .card-thumb { background: var(--surface-3); }
+html[data-design="v2"] .card-name { font-weight: 600; letter-spacing: -0.005em; }
+html[data-design="v2"] .card-meta { font-size: 10px; color: var(--text-muted); }
+
+/* --- 7) TUGMALAR -------------------------------------------------------- */
+html[data-design="v2"] .btn { border-radius: var(--r-pill); font-weight: 650; }
+html[data-design="v2"] .btn-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 1px solid var(--brand);
+  box-shadow: none;
+}
+html[data-design="v2"] .btn-primary:hover {
+  filter: none;
+  background: var(--brand-hover);
+  box-shadow: none;
+}
+html[data-design="v2"] .btn-primary:active { background: var(--brand-active); }
+html[data-design="v2"] .btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+html[data-design="v2"] .btn-ghost:hover { background: var(--brand-soft); }
+html[data-design="v2"] .btn-danger {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--danger);
+}
+html[data-design="v2"] .btn-open-app {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--r-pill);
+}
+
+/* --- 8) MAYDONLAR ------------------------------------------------------- */
+html[data-design="v2"] .input,
+html[data-design="v2"] .select,
+html[data-design="v2"] .textarea,
+html[data-design="v2"] .search input,
+html[data-design="v2"] .search-wrap {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  box-shadow: none;
+}
+html[data-design="v2"][data-theme="light"] .input,
+html[data-design="v2"][data-theme="light"] .select,
+html[data-design="v2"][data-theme="light"] .textarea,
+html[data-design="v2"][data-theme="light"] .search input,
+html[data-design="v2"][data-theme="light"] .search-wrap {
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-design="v2"] .input:focus,
+html[data-design="v2"] .select:focus,
+html[data-design="v2"] .textarea:focus {
+  border-color: var(--border-strong);
+  box-shadow: var(--ring);
+  outline: none;
+}
+html[data-design="v2"] .input::placeholder { color: var(--text-muted); }
+
+/* --- 9) SEGMENT / TABLAR ------------------------------------------------ */
+html[data-design="v2"] .segmented,
+html[data-design="v2"] .tabs {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: none;
+}
+html[data-design="v2"][data-theme="light"] .segmented,
+html[data-design="v2"][data-theme="light"] .tabs { background: rgba(0, 0, 0, 0.04); }
+html[data-design="v2"] .segmented button,
+html[data-design="v2"] .tabs button { color: var(--text-muted); border-radius: var(--r-pill); }
+html[data-design="v2"] .segmented button.is-active,
+html[data-design="v2"] .tabs button.is-active,
+html[data-design="v2"] .tabs button[aria-selected="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* --- 10) PANEL / SHEET / MODAL ----------------------------------------- */
+/* ``.panel`` — oddiy kontent kartasi: shisha emas (backdrop-filter qimmat,
+   ro'yxatdagi har bir panelga qo'llanmaydi). ``.sheet``/``.modal`` esa
+   glass yuzalar — ular umumiy tokenlardan bo'yaladi. */
+html[data-design="v2"] .panel {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--sh-3);
+}
+html[data-design="v2"] .sheet,
+html[data-design="v2"] .modal {
+  background: var(--glass-panel-bg);
+  background-image: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  box-shadow: var(--glass-raise-shadow), var(--glass-frame), var(--glass-hairline-shadow);
+}
+html[data-design="v2"] .sheet-title,
+html[data-design="v2"] .panel-title { font-weight: 700; }
+html[data-design="v2"] .panel-title { font-size: 10.5px; color: var(--text-muted); }
+html[data-design="v2"] .sheet-grip { background: var(--border-strong); }
+html[data-design="v2"] .sheet-backdrop,
+html[data-design="v2"] .modal-backdrop { background: var(--overlay); }
+
+/* --- 11) PASTKI NAVIGATSIYA -------------------------------------------- */
+html[data-design="v2"] .bottom-nav {
+  background: var(--glass-nav-bg);
+  background-image: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-raise-shadow), var(--glass-frame), var(--glass-hairline-shadow);
+}
+html[data-design="v2"] .bottom-nav button { color: var(--text-muted); }
+html[data-design="v2"] .bottom-nav button span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-design="v2"] .bottom-nav button.is-active { color: var(--text); }
+html[data-design="v2"] .nav-capsule { background: var(--brand-soft-strong); }
+
+/* --- 12) FAB / DOCK ---------------------------------------------------- */
+html[data-design="v2"] .fab-main {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: none;
+  box-shadow: var(--sh-fab);
+}
+html[data-design="v2"] .fab-action {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--sh-fab-idle);
+}
+html[data-design="v2"] .fab-backdrop { background: var(--overlay); }
+
+/* --- 13) PLEER (faqat ranglar; joylashuv/tuzatishlar tegilmagan) -------- */
+html[data-design="v2"] .player-backdrop { background: var(--media-bg); }
+html[data-design="v2"] .stage-play {
+  background: var(--brand);
+  color: var(--on-brand);
+  backdrop-filter: none;
+}
+html[data-design="v2"] .ctl-btn,
+html[data-design="v2"] .action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--on-media);
+}
+/* FAB (+) ikonkasi: brend fonida kontrastli bo'lishi shart */
+html[data-design="v2"] .fab-main,
+html[data-design="v2"] .fab-main .icon-plus {
+  background: var(--brand);
+  border: 0;
+  color: var(--on-brand);
+}
+html[data-design="v2"] .fab-main:hover { background: var(--brand-hover); }
+html[data-design="v2"] .action-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.72);
+}
+html[data-design="v2"] .progress-track { height: 4px !important; border-radius: var(--r-pill); }
+html[data-design="v2"] .progress-played { background: var(--on-media) !important; }
+html[data-design="v2"] .progress-buffered { background: rgba(255, 255, 255, 0.28) !important; }
+html[data-design="v2"] .progress-thumb {
+  width: 14px; height: 14px;
+  background: var(--on-media);
+  border-color: var(--on-media);
+}
+html[data-design="v2"] .player-info-title { font-weight: 650; }
+html[data-design="v2"] .player-info-meta { font-size: 10.5px; }
+html[data-design="v2"] .volHud,
+html[data-design="v2"] .seek-preview,
+html[data-design="v2"] .ff-badge,
+html[data-design="v2"] .skip-ind { font-family: var(--font-mono); }
+html[data-design="v2"] .buffering { border-color: rgba(255, 255, 255, 0.25); border-top-color: var(--on-media); }
+
+/* --- 14) STATISTIKA / BADGE / TOAST / BOSHQA --------------------------- */
+html[data-design="v2"] .stat-grid { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; }
+html[data-design="v2"] .stat-value { font-weight: 700; letter-spacing: -0.01em; }
+html[data-design="v2"] .toast {
+  background: var(--glass-strong);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 14px;
+  box-shadow: var(--sh-2);
+}
+html[data-design="v2"] .bulk-bar {
+  background: var(--glass-panel-bg);
+  background-image: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-pill);
+}
+html[data-design="v2"] .cat-ico { background: var(--brand-soft); color: var(--text); }
+html[data-design="v2"] .dz {
+  border: 1px dashed var(--border-strong);
+  border-radius: 18px;
+  background: var(--brand-soft);
+}
+html[data-design="v2"] .upload-ov { background: var(--overlay); }
+html[data-design="v2"] .viewer-backdrop { background: var(--media-bg); }
+html[data-design="v2"] .switch-row { border-bottom: 1px solid var(--border); }
+html[data-design="v2"] .auth-card { background: var(--glass-strong); border: 1px solid var(--border); border-radius: 22px; }
+html[data-design="v2"] .auth-logo { color: var(--text); }
+html[data-design="v2"] .auth-tabs button.is-active { background: var(--brand); color: var(--on-brand); }
+
+/* --- 15) HAREKATNI KAMAYTIRISH ----------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="v2"] * { transition-duration: 0.01ms !important; }
+  html[data-design="v2"] #spiral-canvas { opacity: 0.4; }
+}
+
+
+/* ---------- v2 Worker app ---------- */
+:root {
+  --safe-t: calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-b: var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+[hidden] { display: none !important; }
+.card, .card-name { min-width: 0; }
+.card-body { min-width: 0; }
+.file-list .card-body { flex: 1 1 0; }
+.status-line { padding: 0 var(--sp-4) var(--sp-2); font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
+.status-line:empty { display: none; }
+.sheet-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.sheet-list .btn { width: 100%; justify-content: center; }
+.sheet-media video, .sheet-media audio { width: 100%; max-height: 40vh; border-radius: var(--r-md); margin-bottom: var(--sp-3); }
+.viewer-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+html[data-design="v2"] .fab-main .icon-plus { background: transparent; display: grid; place-items: center; }
+html[data-design="v2"] .switch.is-on::after { background: var(--on-brand); }
+
+/* Vanta Cells background. Light keeps the stock colours; dark is dimmed. */
+#vanta { position: fixed; inset: 0; z-index: -1; }
+html[data-theme="dark"] #vanta { filter: brightness(0.55); }
+html[data-theme="light"] .subbar .select, html[data-theme="light"] .segmented { background: rgba(255, 255, 255, 0.85); }
+
+/* ==========================================================================
+   LIQUID GLASS: surfaces only. Layout, sizes and structure stay as they were.
+   The theme attribute follows Telegram's light/dark scheme (or the user's choice).
+   Motion uses transform and opacity only.
+   ========================================================================== */
+html[data-design="v2"][data-theme="dark"] {
+  --lg-fill: rgba(20, 24, 22, 0.42);
+  --lg-fill-strong: rgba(18, 21, 20, 0.66);
+  --lg-edge: rgba(255, 255, 255, 0.16);
+  --lg-shine: rgba(255, 255, 255, 0.22);
+  --lg-glint: rgba(255, 255, 255, 0.07);
+  --lg-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+}
+html[data-design="v2"][data-theme="light"] {
+  --lg-fill: rgba(255, 255, 255, 0.64);
+  --lg-fill-strong: rgba(255, 255, 255, 0.74);
+  --lg-edge: rgba(255, 255, 255, 0.70);
+  --lg-shine: rgba(255, 255, 255, 0.95);
+  --lg-glint: rgba(255, 255, 255, 0.38);
+  --lg-shadow: 0 8px 24px rgba(12, 40, 34, 0.12);
+}
+
+html[data-design="v2"][data-theme] :is(
+  .app-header, .bottom-nav, .card, .search, .chip, .folder-chip, .folder-crumb, .subbar .select,
+  .segmented, .icon-btn, .panel, .btn:not(.btn-primary), .fab-action, .skeleton-card, .toast
+) {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(160deg, var(--lg-glint), transparent 42%);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-shine), var(--lg-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+html[data-design="v2"][data-theme] .sheet-backdrop.is-open .sheet {
+  background-color: var(--lg-fill);
+  background-image: linear-gradient(160deg, var(--lg-glint), transparent 42%);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-shine), var(--lg-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+/* Text-heavy surfaces need a denser pane. */
+html[data-design="v2"][data-theme] :is(.sheet-backdrop.is-open .sheet, .toast, .bottom-nav) {
+  background-color: var(--lg-fill-strong);
+}
+html[data-design="v2"][data-theme] .app-header { border-width: 0 0 1px; }
+/* The wrappers keep their spacing but stop drawing a second pane behind the controls. */
+html[data-design="v2"][data-theme] :is(.search-wrap, .tabs) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-design="v2"][data-theme] .search input { background: transparent; border-color: transparent; box-shadow: none; }
+
+/* Selected and primary controls stay solid; they only gain the highlight. */
+html[data-design="v2"][data-theme] :is(.chip.is-active, .btn-primary, .segmented button.is-active, .fab-main) {
+  background-color: var(--brand);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28), transparent 48%);
+  color: var(--on-brand);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--lg-shadow);
+}
+html[data-design="v2"][data-theme] .nav-capsule {
+  background: var(--lg-glint);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-shine);
+}
+html[data-design="v2"][data-theme] .card-thumb { border: 1px solid var(--lg-edge); box-shadow: inset 0 1px 0 var(--lg-glint); }
+
+/* Press feedback. */
+html[data-design="v2"][data-theme] :is(.card, .chip, .folder-chip, .btn, .icon-btn, .fab-action) {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
+}
+html[data-design="v2"][data-theme] :is(.card, .btn, .fab-action):active { transform: scale(0.975); }
+html[data-design="v2"][data-theme] :is(.chip, .folder-chip, .icon-btn):active { transform: scale(0.93); opacity: 0.85; }
+
+/* Rows that are off screen are not painted or blurred. */
+html[data-design="v2"] .file-grid > .card { content-visibility: auto; contain-intrinsic-size: auto 201px; }
+html[data-design="v2"] .file-list > .card { content-visibility: auto; contain-intrinsic-size: auto 62px; }
+
+/* No blur support, or the user asked for less transparency: dense panes. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-design="v2"][data-theme] :is(.app-header, .bottom-nav, .card, .search, .panel, .sheet-backdrop.is-open .sheet) {
+    background-color: var(--glass-fallback-bg);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-design="v2"][data-theme] :is(
+    .app-header, .bottom-nav, .card, .search, .chip:not(.is-active), .folder-chip, .folder-crumb, .subbar .select,
+    .segmented, .icon-btn, .panel, .btn:not(.btn-primary), .fab-action, .skeleton-card, .toast, .sheet-backdrop.is-open .sheet
+  ) {
+    background-color: var(--glass-fallback-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="v2"][data-theme] :is(.card, .chip, .folder-chip, .btn, .icon-btn, .fab-action):active { transform: none; }
+}
+/* Small grey text needs more contrast on light glass. */
+html[data-design="v2"][data-theme="light"] :is(.card-meta, .mini-btn, .hint, .chip:not(.is-active)) { color: var(--text-secondary); }
